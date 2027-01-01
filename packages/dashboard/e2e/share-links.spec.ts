@@ -90,7 +90,9 @@ test.describe("Share links", () => {
 
 		await page.getByRole("button", { name: "管理分享链接" }).click();
 
-		await expect(page.locator("text=管理分享链接")).toBeVisible({
+		await expect(
+			page.locator(".dialog").locator("text=管理分享链接"),
+		).toBeVisible({
 			timeout: 5_000,
 		});
 	});
@@ -113,14 +115,19 @@ test.describe("Share links", () => {
 		).toBeVisible({ timeout: 5_000 });
 
 		// Close the create dialog
-		await page.getByRole("button", { name: "关闭" }).click();
+		await page
+			.locator(".dialog")
+			.getByRole("button", { name: "关闭" })
+			.click();
 		await expect(page.locator(".dialog")).not.toBeVisible({
 			timeout: 3_000,
 		});
 
 		// Open manage shares
 		await page.getByRole("button", { name: "管理分享链接" }).click();
-		await expect(page.locator("text=管理分享链接")).toBeVisible({
+		await expect(
+			page.locator(".dialog").locator("text=管理分享链接"),
+		).toBeVisible({
 			timeout: 5_000,
 		});
 
@@ -153,14 +160,19 @@ test.describe("Share links", () => {
 		).toBeVisible({ timeout: 5_000 });
 
 		// Close the create dialog
-		await page.getByRole("button", { name: "关闭" }).click();
+		await page
+			.locator(".dialog")
+			.getByRole("button", { name: "关闭" })
+			.click();
 		await expect(page.locator("text=分享文件")).not.toBeVisible({
 			timeout: 3_000,
 		});
 
 		// Open manage shares
 		await page.getByRole("button", { name: "管理分享链接" }).click();
-		await expect(page.locator("text=管理分享链接")).toBeVisible({
+		await expect(
+			page.locator(".dialog").locator("text=管理分享链接"),
+		).toBeVisible({
 			timeout: 5_000,
 		});
 

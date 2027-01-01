@@ -12,13 +12,16 @@ test("shares a virtual folder, edits its limit and counts downloads", async ({
 			.locator(".file-table")
 			.getByText("ab?/")
 			.click({ button: "right" });
-		await page.getByText("创建分享链接").click();
+		await page.locator(".menu").getByText("创建分享链接").click();
 		await page.getByRole("button", { name: "创建链接" }).click();
 		await expect(
-			page.getByText("分享链接已创建！", { exact: true }),
+			page.locator(".dialog").getByText("分享链接已创建！", { exact: true }),
 		).toBeVisible();
 		const url = await page.locator(".dialog input[readonly]").inputValue();
-		await page.getByRole("button", { name: "关闭" }).click();
+		await page
+			.locator(".dialog")
+			.getByRole("button", { name: "关闭" })
+			.click();
 		await page.getByRole("button", { name: "管理分享链接" }).click();
 		await page.getByRole("button", { name: "编辑分享" }).first().click();
 		await page.locator(".dialog input[type=number]").last().fill("1");

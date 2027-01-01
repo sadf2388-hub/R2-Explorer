@@ -40,7 +40,7 @@ test.describe("File operations", () => {
 			});
 
 			await page.getByRole("button", { name: "新建" }).click();
-			await page.getByText("新建文件").click();
+			await page.getByText("新建文件", { exact: true }).click();
 
 			await page.locator(".dialog input").fill("e2e-new-file.txt");
 			await page.getByRole("button", { name: "创建" }).click();
@@ -133,7 +133,7 @@ test.describe("File operations", () => {
 			});
 
 			await page.locator("text=e2e-copy-source.txt").click({ button: "right" });
-			await page.locator(".menu").getByText("复制副本").click();
+			await page.locator(".menu").getByText("复制副本", { exact: true }).click();
 
 			// Copy should appear in listing, original should still be there
 			await expect(page.locator("text=e2e-copy-source (copy).txt")).toBeVisible(
