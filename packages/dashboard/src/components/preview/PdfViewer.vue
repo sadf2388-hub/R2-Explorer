@@ -44,8 +44,7 @@ onMounted(async () => {
 		count.value = pdf.numPages;
 		await render(1);
 	} catch {
-		error.value =
-			"无法预览此 PDF，文件可能已损坏或受密码保护。";
+		error.value = "无法预览此 PDF，文件可能已损坏或受密码保护。";
 	}
 });
 onBeforeUnmount(() => {

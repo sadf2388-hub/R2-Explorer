@@ -44,10 +44,7 @@ async function restore({ id }) {
 	} catch (e) {
 		q.notify({
 			type: "negative",
-			message:
-				e.response?.status === 409
-					? "名称冲突：已跳过恢复"
-					: "恢复失败",
+			message: e.response?.status === 409 ? "名称冲突：已跳过恢复" : "恢复失败",
 		});
 	} finally {
 		busy.value = false;

@@ -139,7 +139,7 @@ function click(e: MouseEvent, row: FileRow) {
         <component :is="grid?'div':'td'" class="check-cell" @click.stop @dblclick.stop><input type="checkbox" :aria-label="'选择 '+row.name" :checked="selected.has(row.key)" @click="emit('select',$event,row)"/></component>
         <component :is="grid?'div':'td'" class="name-cell"><div class="flex items-center gap-3"><FileIcon v-if="!grid" :name="row.name" :folder="row.type==='folder'"/><span class="truncate" :title="row.name">{{row.name}}</span></div></component>
         <td v-if="!grid&&modified" class="optional">{{modifiedLabel(row)}}</td><td v-if="!grid&&size" class="optional">{{row.type==='folder'?'—':row.size}}</td>
-        <component :is="grid?'div':'td'" class="file-actions" @click.stop @dblclick.stop><button class="icon-btn favorite" :aria-pressed="favorites.includes(row.key)" :aria-label="'收藏 '+row.name" @click="emit('star',row)"><Star/></button><button class="icon-btn" :aria-label="row.name+' 的操作" @click="emit('menu',$event,row)"><Ellipsis/></button></component>
+        <component :is="grid?'div':'td'" class="file-actions" @click.stop @dblclick.stop><button class="icon-btn favorite" :aria-pressed="favorites.includes(row.key)" :aria-label="'收藏 '+row.name" @click="emit('star',row)"><Star/></button><button class="icon-btn" :aria-label="row.name + ' 的操作'" @click="emit('menu',$event,row)"><Ellipsis/></button></component>
       </component>
     </component>
   </component>

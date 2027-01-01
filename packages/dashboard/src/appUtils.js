@@ -85,16 +85,16 @@ export const timeSince = (date) => {
 	interval = seconds / 3600;
 	if (interval > 1) {
 		calc = Math.floor(interval);
-		return calc + " 小时";
+		return `${calc} 小时`;
 	}
 	interval = seconds / 60;
 	if (interval > 1) {
 		calc = Math.floor(interval);
-		return calc + " 分钟";
+		return `${calc} 分钟`;
 	}
 
 	calc = Math.floor(interval);
-	return calc + " 秒";
+	return `${calc} 秒`;
 };
 export const bytesToSize = (bytes) => {
 	const sizes = ["字节", "KB", "MB", "GB", "TB"];

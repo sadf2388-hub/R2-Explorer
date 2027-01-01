@@ -304,9 +304,7 @@ async function transferMultipart(item, signal) {
 		const record = load(item.id);
 		if (!record) {
 			resetSession(item);
-			throw new Error(
-				"上传已在另一个标签页中完成或取消，请重新上传",
-			);
+			throw new Error("上传已在另一个标签页中完成或取消，请重新上传");
 		}
 		item.parts = record.parts;
 		item.completion = record.completion;

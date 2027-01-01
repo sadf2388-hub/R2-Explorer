@@ -357,7 +357,8 @@ export default defineComponent({
 		},
 		async batch(action, destination) {
 			// Captured now, as the user can navigate while this runs
-			const actionLabel = { Copy: "复制", Move: "移动", Delete: "删除" }[action] ?? action;
+			const actionLabel =
+				{ Copy: "复制", Move: "移动", Delete: "删除" }[action] ?? action;
 			const bucket = this.selectedBucket;
 			const { options } = this.$refs;
 			const rows = [...this.selection];
