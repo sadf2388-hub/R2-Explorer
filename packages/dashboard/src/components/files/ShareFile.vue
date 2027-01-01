@@ -4,17 +4,17 @@
     <article class="card" style="width:460px;">
       <section class="section row items-center">
         <UiIcon icon="share" color="blue" text-color="white" />
-        <span class="ml-2 text-h6">{{editing?'Edit share':row?.type==='folder'?'Share folder':'Share File'}}</span>
+        <span class="ml-2 text-h6">{{editing?'编辑分享':row?.type==='folder'?'分享文件夹':'分享文件'}}</span>
       </section>
 
       <section class="section" v-if="row">
-        <div class="text-subtitle2 mb-2"><div v-if="row.type==='folder'">All current and future files under this path will be public to link holders.</div>Path: <code>{{ row.name }}</code></div>
+        <div class="text-subtitle2 mb-2"><div v-if="row.type==='folder'">此路径下当前及未来的所有文件将对持有链接者公开。</div>路径：<code>{{ row.name }}</code></div>
 
         <UiField
           v-model.number="expiresInHours"
           type="number"
-          label="Expires in (hours, 0 = never)"
-          :hint="editing?'Blank keeps current expiry; 0 removes it':'Leave as 0 for permanent link'"
+          label="有效期（小时，0 = 永不过期）"
+          :hint="editing?'留空保持当前有效期；填 0 取消有效期':'填 0 表示永久有效'"
           min="0"
           class="mb-4"
         />
@@ -22,23 +22,23 @@
         <UiField
           v-model="password"
           type="password"
-          label="Password (optional)"
-          :hint="editing?'Leave empty to keep password':'Leave empty for no password protection'"
+          label="密码（可选）"
+          :hint="editing?'留空保持原密码':'留空表示不设密码'"
           class="mb-4"
         />
 
-        <label v-if="editing && !password"><input type="checkbox" v-model="removePassword" /> Remove password</label>
+        <label v-if="editing && !password"><input type="checkbox" v-model="removePassword" /> 移除密码</label>
         <UiField
           v-model.number="maxDownloads"
           type="number"
-          label="Max Downloads (optional)"
-          hint="Leave as 0 for unlimited downloads"
+          label="最大下载次数（可选）"
+          hint="填 0 表示不限下载次数"
           min="0"
           class="mb-4"
         />
 
         <div v-if="shareUrl" class="mt-4 p-4 bg-muted rounded-lg">
-          <div class="text-subtitle2 mb-2">Share Link Created!</div>
+          <div class="text-subtitle2 mb-2">分享链接已创建！</div>
           <div class="flex items-center">
             <UiField
               v-model="shareUrl"
@@ -56,21 +56,21 @@
               class="ml-2"
               @click="copyToClipboard(shareUrl)"
             >
-              <span class="sr-only">Copy to clipboard</span>
+              <span class="sr-only">复制到剪贴板</span>
             </UiAction>
           </div>
           <div v-if="expiresAt" class="text-caption mt-2">
-            Expires: {{ formatExpiry(expiresAt) }}
+            过期时间：{{ formatExpiry(expiresAt) }}
           </div>
         </div>
       </section>
 
       <footer class="actions" align="right">
-        <UiAction flat label="Close" color="primary" data-dismiss />
+        <UiAction flat label="关闭" color="primary" data-dismiss />
         <UiAction
           v-if="!shareUrl"
           flat
-          :label="editing?'Save changes':'Create Link'"
+          :label="editing?'保存更改':'创建链接'"
           color="blue"
           :loading="loading"
           @click="createShare"
@@ -84,21 +84,21 @@
     <article class="card" style="width:840px;">
       <section class="section row items-center">
         <UiIcon icon="link" color="blue" text-color="white" />
-        <span class="ml-2 text-h6">Manage Share Links</span>
+        <span class="ml-2 text-h6">管理分享链接</span>
         <span class="grow" />
         <UiAction icon="close" flat round dense data-dismiss />
       </section>
 
       <section class="section">
-        <div>{{shares.length}} loaded · {{shares.reduce((sum,s)=>sum+s.currentDownloads,0)}} downloads</div>
+        <div>已加载 {{shares.length}} 个 · 共 {{shares.reduce((sum,s)=>sum+s.currentDownloads,0)}} 次下载</div>
         <div v-if="loadingShares" class="skeleton"/>
-        <p v-else-if="!shares.length" class="p-4">No share links yet.</p>
+        <p v-else-if="!shares.length" class="p-4">暂无分享链接。</p>
         <article class="share-row" v-for="entry of shares" :key="entry.shareId">
-          <div class="min-w-0"><strong>{{entry.key}}</strong><a :href="entry.shareUrl" target="_blank" rel="noreferrer" class="block truncate">{{entry.shareUrl}}</a><small>Created {{formatExpiry(entry.createdAt)}} {{entry.hasPassword?'· Password protected':''}}</small></div>
-          <div>{{entry.isExpired?'Expired':'Active'}} · {{entry.currentDownloads}} <span v-if="entry.maxDownloads">/ {{entry.maxDownloads}}</span><span v-else>/ ∞</span></div>
-          <div class="flex"><UiAction round icon="content_copy" aria-label="Copy link" @click="copyToClipboard(entry.shareUrl)"/><UiAction round icon="edit" aria-label="Edit share" @click="editShare(entry)"/><UiAction round icon="delete" aria-label="Revoke share" @click="deleteShare(entry)"/></div>
+          <div class="min-w-0"><strong>{{entry.key}}</strong><a :href="entry.shareUrl" target="_blank" rel="noreferrer" class="block truncate">{{entry.shareUrl}}</a><small>创建于 {{formatExpiry(entry.createdAt)}} {{entry.hasPassword?'· 有密码保护':''}}</small></div>
+          <div>{{entry.isExpired?'已过期':'有效'}} · {{entry.currentDownloads}} <span v-if="entry.maxDownloads">/ {{entry.maxDownloads}}</span><span v-else>/ ∞</span></div>
+          <div class="flex"><UiAction round icon="content_copy" aria-label="复制链接" @click="copyToClipboard(entry.shareUrl)"/><UiAction round icon="edit" aria-label="编辑分享" @click="editShare(entry)"/><UiAction round icon="delete" aria-label="撤销分享" @click="deleteShare(entry)"/></div>
         </article>
-        <UiAction v-if="cursor" flat label="Load more shares" :loading="loadingShares" @click="loadShares(cursor)"/>
+        <UiAction v-if="cursor" flat label="加载更多分享" :loading="loadingShares" @click="loadShares(cursor)"/>
       </section>
     </article>
   </UiModal>
@@ -158,7 +158,7 @@ export default defineComponent({
 			} catch (error) {
 				this.q.notify({
 					type: "negative",
-					message: "Failed to load shares",
+					message: "加载分享链接失败",
 					caption: error.message,
 				});
 			} finally {
@@ -211,13 +211,13 @@ export default defineComponent({
 
 				this.q.notify({
 					type: "positive",
-					message: "Share link created!",
+					message: "分享链接已创建！",
 					icon: "share",
 				});
 			} catch (error) {
 				this.q.notify({
 					type: "negative",
-					message: "Failed to create share link",
+					message: "创建分享链接失败",
 					caption: error.response?.data?.message || error.message,
 				});
 			} finally {
@@ -227,8 +227,8 @@ export default defineComponent({
 		deleteShare: async function (share) {
 			this.q
 				.dialog({
-					title: "Revoke Share Link",
-					message: `Are you sure you want to revoke this share link for "${share.key}"?`,
+					title: "撤销分享链接",
+					message: `确定要撤销 "${share.key}" 的分享链接吗？`,
 					cancel: true,
 					persistent: true,
 				})
@@ -240,13 +240,13 @@ export default defineComponent({
 						);
 						this.q.notify({
 							type: "positive",
-							message: "Share link revoked",
+							message: "分享链接已撤销",
 						});
 						await this.loadShares();
 					} catch (error) {
 						this.q.notify({
 							type: "negative",
-							message: "Failed to revoke share link",
+							message: "撤销分享链接失败",
 							caption: error.message,
 						});
 					}
@@ -256,7 +256,7 @@ export default defineComponent({
 			navigator.clipboard.writeText(text);
 			this.q.notify({
 				type: "positive",
-				message: "Copied to clipboard!",
+				message: "已复制到剪贴板！",
 				icon: "content_copy",
 				timeout: 1000,
 			});

@@ -1,8 +1,8 @@
 <template>
   <button class="list-item" v-if="menu" data-dismiss :disabled="disabled" @click="download">
-    <span>Download ZIP</span>
+    <span>下载 ZIP</span>
   </button>
-  <UiAction v-else flat dense icon="archive" color="primary" label="Download ZIP" :disable="disabled" :loading="busy" @click="download" />
+  <UiAction v-else flat dense icon="archive" color="primary" label="下载 ZIP" :disable="disabled" :loading="busy" @click="download" />
 </template>
 
 <script>
@@ -26,7 +26,7 @@ function checkSize(stream, expected) {
 			flush() {
 				if (received !== expected)
 					throw new Error(
-						`expected ${expected} bytes but received ${received}, the file may have changed`,
+						`应为 ${expected} 字节，实际收到 ${received} 字节，文件可能已更改`,
 					);
 			},
 		}),
@@ -41,7 +41,7 @@ async function get(url, config) {
 		} catch (err) {
 			const status = err.response?.status;
 			if (config.signal.aborted || attempt === 3 || (status && status < 500)) {
-				throw status ? new Error(`Server returned ${status}`) : err;
+				throw status ? new Error(`服务器返回 ${status}`) : err;
 			}
 			await sleep(500 * attempt);
 			config.signal.throwIfAborted?.();
@@ -133,7 +133,7 @@ export default {
 							suggestedName: name,
 							types: [
 								{
-									description: "ZIP archive",
+									description: "ZIP 压缩包",
 									accept: { "application/zip": [".zip"] },
 								},
 							],
@@ -153,10 +153,10 @@ export default {
 			const { signal } = controller;
 			const notify = this.q.notify({
 				type: "ongoing",
-				message: `Preparing ${name}...`,
+				message: `正在准备 ${name}…`,
 				actions: [
 					{
-						label: "Cancel",
+						label: "取消",
 						color: "white",
 						noDismiss: true,
 						handler: () => controller.abort(),
@@ -181,7 +181,7 @@ export default {
 					signal,
 				);
 				if (entries.length === 0) {
-					throw new Error("there are no files to download");
+					throw new Error("没有可下载的文件");
 				}
 
 				sink = handle ? await fileSink(handle) : blobSink(name);
@@ -207,32 +207,32 @@ export default {
 						}
 					},
 					async (chunk) => {
-						if (signal.aborted) throw new Error("Cancelled");
+						if (signal.aborted) throw new Error("已取消");
 						await sink.write(chunk);
 						received += chunk.length;
 						if (Date.now() - lastUpdate > 250) {
 							lastUpdate = Date.now();
 							notify({
-								message: `Downloading ${name}`,
-								caption: `${bytesToSize(received)} of ~${bytesToSize(total)}`,
+								message: `正在下载 ${name}`,
+								caption: `已下载 ${bytesToSize(received)}，共约 ${bytesToSize(total)}`,
 							});
 						}
 					},
 				);
-				if (signal.aborted) throw new Error("Cancelled");
+				if (signal.aborted) throw new Error("已取消");
 				await sink.close();
 				finish(
 					"positive",
-					`${name} downloaded`,
-					hidden ? `${hidden} hidden files were not included` : "",
+					`${name} 已下载`,
+					hidden ? `有 ${hidden} 个隐藏文件未包含在内` : "",
 				);
 			} catch (err) {
 				// Never leave a partial archive that looks complete
 				await sink?.abort().catch(() => {});
 				if (signal.aborted) {
-					finish("info", "ZIP download cancelled");
+					finish("info", "ZIP 下载已取消");
 				} else {
-					finish("negative", `ZIP download failed: ${err.message || err}`);
+					finish("negative", `ZIP 下载失败：${err.message || err}`);
 				}
 			}
 		},

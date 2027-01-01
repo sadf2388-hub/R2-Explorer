@@ -1272,7 +1272,7 @@
 		font-size: 0;
 	}
 	.search:after {
-		content: "Search";
+		content: "搜索";
 		position: absolute;
 		left: 36px;
 		font-size: 13px;

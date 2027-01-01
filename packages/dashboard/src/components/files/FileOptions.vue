@@ -3,16 +3,16 @@
     <article class="card">
       <section class="section row column" v-if="row">
         <UiIcon class="mb-4" icon="delete" color="red" text-color="white" />
-        <span v-if="row.type === 'folder'" class="ml-2">Are you sure you want to delete the folder <code>{{row.name}}</code>, and
+        <span v-if="row.type === 'folder'" class="ml-2">确定要删除文件夹 <code>{{row.name}}</code> 及其中的
           <code v-if="deleteFolderInnerFilesCount !== null">{{deleteFolderInnerFilesCount}}</code>
           <code v-else><div class="skeleton"/></code>
-          files inside, including hidden ones?</span>
-        <span v-else class="ml-2">Are you sure you want to delete the file <code>{{row.name}}</code>?</span>
+          个文件（包括隐藏文件）吗？</span>
+        <span v-else class="ml-2">确定要删除文件 <code>{{row.name}}</code> 吗？</span>
       </section>
 
       <footer class="actions" align="right">
-        <UiAction flat label="Cancel" color="primary" data-dismiss />
-        <UiAction flat label="Delete" :disable="row?.type==='folder' && deleteFolderInnerFilesCount===null" color="red" :loading="loading" @click="deleteConfirm" />
+        <UiAction flat label="取消" color="primary" data-dismiss />
+        <UiAction flat label="删除" :disable="row?.type==='folder' && deleteFolderInnerFilesCount===null" color="red" :loading="loading" @click="deleteConfirm" />
       </footer>
     </article>
   </UiModal>
@@ -21,12 +21,12 @@
     <article class="card" style="width: 460px;">
       <section class="section row column" v-if="row">
         <UiIcon class="mb-4" icon="edit" color="orange" text-color="white" />
-        <UiField v-model="renameInput" label="File name" />
+        <UiField v-model="renameInput" label="文件名" />
       </section>
 
       <footer class="actions" align="right">
-        <UiAction flat label="Cancel" color="primary" data-dismiss />
-        <UiAction flat label="Rename" color="orange" :loading="loading" @click="renameConfirm" />
+        <UiAction flat label="取消" color="primary" data-dismiss />
+        <UiAction flat label="重命名" color="orange" :loading="loading" @click="renameConfirm" />
       </footer>
     </article>
   </UiModal>
@@ -34,26 +34,26 @@
   <UiModal v-model="updateMetadataModal" @hide="reset">
     <article class="card" style="width: 460px;">
       <section class="section row column" v-if="row">
-        <h6 class="mt-0 mb-2 flex">HTTP Metadata <UiAction class="mr-0 ml-auto" round size="sm" color="primary" icon="add" @click="updateHttpMetadata.push({key: '', value: ''})" /></h6>
+        <h6 class="mt-0 mb-2 flex">HTTP 元数据 <UiAction class="mr-0 ml-auto" round size="sm" color="primary" icon="add" @click="updateHttpMetadata.push({key: '', value: ''})" /></h6>
         <div class="flex row" v-for="(val, index) in updateHttpMetadata" :key="index">
           <div>
-            <UiField v-model="updateHttpMetadata[index].key" label="Key" />
+            <UiField v-model="updateHttpMetadata[index].key" label="键" />
           </div>
           <div>
-            <UiField v-model="updateHttpMetadata[index].value" label="Value" />
+            <UiField v-model="updateHttpMetadata[index].value" label="值" />
           </div>
           <div class="flex">
             <UiAction class="my-auto" round size="sm" color="orange" icon="remove" @click="updateHttpMetadata.splice(index, 1)" />
           </div>
         </div>
 
-        <h6 class="mt-8 mb-2 flex">Custom Metadata <UiAction class="mr-0 ml-auto" round size="sm" color="primary" icon="add" @click="updateCustomMetadata.push({key: '', value: ''})" /></h6>
+        <h6 class="mt-8 mb-2 flex">自定义元数据 <UiAction class="mr-0 ml-auto" round size="sm" color="primary" icon="add" @click="updateCustomMetadata.push({key: '', value: ''})" /></h6>
         <div class="flex row" v-for="(val, index) in updateCustomMetadata" :key="index">
           <div>
-            <UiField v-model="updateCustomMetadata[index].key" label="Key" />
+            <UiField v-model="updateCustomMetadata[index].key" label="键" />
           </div>
           <div>
-            <UiField v-model="updateCustomMetadata[index].value" label="Value" />
+            <UiField v-model="updateCustomMetadata[index].value" label="值" />
           </div>
           <div class="flex">
             <UiAction class="my-auto" round size="sm" color="orange" icon="remove" @click="updateCustomMetadata.splice(index, 1)" />
@@ -63,8 +63,8 @@
       </section>
 
       <footer class="actions" align="right">
-        <UiAction flat label="Cancel" color="primary" data-dismiss />
-        <UiAction flat label="Update Metadata" color="orange" :loading="loading" @click="updateConfirm" />
+        <UiAction flat label="取消" color="primary" data-dismiss />
+        <UiAction flat label="更新元数据" color="orange" :loading="loading" @click="updateConfirm" />
       </footer>
     </article>
   </UiModal>
@@ -114,7 +114,7 @@ export default defineComponent({
 				this.reset();
 				this.q.notify({
 					type: "negative",
-					message: `Could not list ${row.name}: ${error.message}`,
+					message: `无法列出 ${row.name}：${error.message}`,
 				});
 			}
 		},
@@ -143,7 +143,7 @@ export default defineComponent({
 				this.reset();
 				this.q.notify({
 					type: "negative",
-					message: `Could not load the metadata: ${error.message}`,
+					message: `无法加载元数据：${error.message}`,
 				});
 			}
 		},
@@ -166,14 +166,14 @@ export default defineComponent({
 		generateCopyName: (key, isFolder) => {
 			if (isFolder) {
 				const base = key.replace(/\/$/, "");
-				return `${base} (copy)/`;
+				return `${base} (副本)/`;
 			}
 			const lastDot = key.lastIndexOf(".");
 			const lastSlash = key.lastIndexOf("/");
 			if (lastDot > lastSlash + 1) {
-				return `${key.substring(0, lastDot)} (copy)${key.substring(lastDot)}`;
+				return `${key.substring(0, lastDot)} (副本)${key.substring(lastDot)}`;
 			}
-			return `${key} (copy)`;
+			return `${key} (副本)`;
 		},
 		duplicateObject: async function (row) {
 			// The user can navigate to another bucket while this runs
@@ -185,7 +185,7 @@ export default defineComponent({
 				const notif = this.q.notify({
 					group: false,
 					spinner: true,
-					message: "Duplicating folder...",
+					message: "正在复制文件夹…",
 					caption: "0%",
 					timeout: 0,
 				});
@@ -211,7 +211,7 @@ export default defineComponent({
 						type: "negative",
 						spinner: false,
 						caption: "",
-						message: `Could not duplicate the folder: ${error.message}`,
+						message: `无法复制文件夹：${error.message}`,
 						timeout: 5000,
 					});
 					this.$bus.emit("fetchFiles");
@@ -221,8 +221,8 @@ export default defineComponent({
 				notif({
 					icon: "done",
 					spinner: false,
-					caption: skipped ? `${skipped} files skipped` : "100%",
-					message: "Folder duplicated!",
+					caption: skipped ? `已跳过 ${skipped} 个文件` : "100%",
+					message: "文件夹已复制！",
 					timeout: 2500,
 				});
 			} else {
@@ -240,7 +240,7 @@ export default defineComponent({
 					group: false,
 					icon: "done",
 					spinner: false,
-					message: "File duplicated!",
+					message: "文件已复制！",
 					timeout: 2500,
 				});
 			}
@@ -261,22 +261,22 @@ export default defineComponent({
 					) {
 						this.q.notify({
 							type: "negative",
-							message: `Could not transfer ${key}: ${error.message}`,
+							message: `无法传输 ${key}：${error.message}`,
 						});
 						return false;
 					}
 					const choice = await new Promise((resolve) =>
 						this.q
 							.dialog({
-								title: "Name conflict",
-								message: `${target} already exists`,
+								title: "名称冲突",
+								message: `${target} 已存在`,
 								options: {
 									type: "radio",
 									model: "skip",
 									items: [
-										{ label: "Skip", value: "skip" },
-										{ label: "Keep both", value: "keep" },
-										{ label: "Replace", value: "replace" },
+										{ label: "跳过", value: "skip" },
+										{ label: "保留两者", value: "keep" },
+										{ label: "替换", value: "replace" },
 									],
 								},
 								cancel: true,
@@ -314,7 +314,7 @@ export default defineComponent({
 				group: false,
 				icon: "done", // we add an icon
 				spinner: false, // we reset the spinner setting so the icon can be displayed
-				message: "File renamed!",
+				message: "文件已重命名！",
 				timeout: 2500, // we will timeout it in 2.5s
 			});
 		},
@@ -338,7 +338,7 @@ export default defineComponent({
 				group: false,
 				icon: "done", // we add an icon
 				spinner: false, // we reset the spinner setting so the icon can be displayed
-				message: "File Updated!",
+				message: "文件已更新！",
 				timeout: 2500, // we will timeout it in 2.5s
 			});
 		},
@@ -357,7 +357,7 @@ export default defineComponent({
 			const notif = this.q.notify({
 				group: false,
 				spinner: true,
-				message: folder ? "Deleting files..." : "Deleting file...",
+				message: folder ? "正在删除文件…" : "正在删除文件…",
 				caption: folder ? "0%" : "",
 				timeout: 0,
 			});
@@ -371,7 +371,7 @@ export default defineComponent({
 					icon: "done",
 					spinner: false,
 					caption: folder ? "100%" : "",
-					message: folder ? "Folder deleted!" : "File deleted!",
+					message: folder ? "文件夹已删除！" : "文件已删除！",
 					timeout: 2500,
 				});
 			} catch (error) {
@@ -379,7 +379,7 @@ export default defineComponent({
 					type: "negative",
 					spinner: false,
 					caption: "",
-					message: `Could not delete ${row.name}: ${error.message}`,
+					message: `无法删除 ${row.name}：${error.message}`,
 					timeout: 5000,
 				});
 			}

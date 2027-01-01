@@ -26,10 +26,10 @@ app
 	.component("UiModal", Modal);
 app.config.errorHandler = (error) => {
 	feedback.notify({
-		message: error instanceof Error ? error.message : "Operation failed",
+		message: error instanceof Error ? error.message : "操作失败",
 		type: "negative",
 	});
-	console.error(error instanceof Error ? error.message : "Operation failed");
+	console.error(error instanceof Error ? error.message : "操作失败");
 };
 async function start() {
 	await router.isReady();

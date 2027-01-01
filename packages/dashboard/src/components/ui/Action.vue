@@ -16,4 +16,4 @@ const props = defineProps<{
 	to?: RouteLocationRaw;
 }>();
 </script>
-<template><Button :type="type||'button'" :aria-label="($attrs['aria-label'] as string)||label||icon" :disabled="disable||loading" :size="round?'icon':'default'" :class="{'icon-action':round}" :variant="color==='red'?'destructive':round || ['Cancel','Close'].includes(label||'')?'ghost':'default'" @click="props.to && $router.push(props.to)"><span v-if="loading" class="spinner"/><Icon v-else-if="icon" :name="icon"/>{{label}}<slot/></Button></template>
+<template><Button :type="type||'button'" :aria-label="($attrs['aria-label'] as string)||label||icon" :disabled="disable||loading" :size="round?'icon':'default'" :class="{'icon-action':round}" :variant="color==='red'?'destructive':round || ['Cancel','Close','取消','关闭'].includes(label||'')?'ghost':'default'" @click="props.to && $router.push(props.to)"><span v-if="loading" class="spinner"/><Icon v-else-if="icon" :name="icon"/>{{label}}<slot/></Button></template>

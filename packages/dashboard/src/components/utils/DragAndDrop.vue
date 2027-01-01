@@ -10,7 +10,7 @@
     <slot></slot>
     <div class="drop-files">
       <div class="box">
-        <h3>Drop files to upload</h3>
+        <h3>松开以上传文件</h3>
         <span class="font-28"><i class="bi bi-cloud-upload-fill"></i></span>
       </div>
     </div>
@@ -161,7 +161,7 @@ export default {
 			this.q.notify({
 				group: false,
 				icon: "done",
-				message: count === 1 ? "File uploaded!" : `${count} files uploaded!`,
+				message: count === 1 ? "文件已上传！" : `已上传 ${count} 个文件！`,
 				timeout: 5000,
 			});
 			this.$bus.emit("fetchFiles");
@@ -218,7 +218,7 @@ export default {
 			} catch (e) {
 				this.q.notify({
 					type: "negative",
-					message: `Unable to read the dropped files: ${e.message}`,
+					message: `无法读取拖放的文件：${e.message}`,
 				});
 				return;
 			}

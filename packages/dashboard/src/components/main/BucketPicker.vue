@@ -1,4 +1,4 @@
-<template><select aria-label="Bucket" :value="selectedBucket" @change="changeBucket($event.target.value)"><option v-for="bucket of mainStore.buckets" :key="bucket.name">{{bucket.name}}</option></select></template>
+<template><select aria-label="存储桶" :value="selectedBucket" @change="changeBucket($event.target.value)"><option v-for="bucket of mainStore.buckets" :key="bucket.name">{{bucket.name}}</option></select></template>
 <script>
 import { useMainStore } from "stores/main-store";
 import { defineComponent } from "vue";

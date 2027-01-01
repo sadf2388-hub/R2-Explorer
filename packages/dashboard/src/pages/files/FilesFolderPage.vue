@@ -3,37 +3,37 @@
     <StorageView v-if="view==='storage'" :key="selectedBucket" :bucket="selectedBucket" :hidden="mainStore.showHiddenFiles" @open="openObject"/>
     <template v-else>
     <header class="page-title">
-      <div class="title-area"><nav class="breadcrumbs" aria-label="Breadcrumbs"><template v-for="(obj,i) in breadcrumbs" :key="obj.path"><ChevronRight v-if="i"/><button @click="breadcrumbsClick(obj)">{{obj.name}}</button></template></nav>
-        <h1>{{view==='recent'?'Recent':view==='favorites'?'Favorites':selectedFolder?breadcrumbs.at(-1).name:'All files'}}</h1></div>
-      <div class="flex gap-2"><Button v-if="mainStore.isAdmin(selectedBucket)" variant="outline" aria-label="Manage Shares" @click="shares"><Link2/><span class="desktop-only">Manage Shares</span></Button>
-        <Button v-if="mainStore.canWrite(selectedBucket,selectedFolder)" @click="$bus.emit('openFilesUploader')"><Upload/>Upload</Button></div>
+      <div class="title-area"><nav class="breadcrumbs" aria-label="面包屑导航"><template v-for="(obj,i) in breadcrumbs" :key="obj.path"><ChevronRight v-if="i"/><button @click="breadcrumbsClick(obj)">{{obj.name}}</button></template></nav>
+        <h1>{{view==='recent'?'最近':view==='favorites'?'收藏':selectedFolder?breadcrumbs.at(-1).name:'全部文件'}}</h1></div>
+      <div class="flex gap-2"><Button v-if="mainStore.isAdmin(selectedBucket)" variant="outline" aria-label="管理分享链接" @click="shares"><Link2/><span class="desktop-only">管理分享链接</span></Button>
+        <Button v-if="mainStore.canWrite(selectedBucket,selectedFolder)" @click="$bus.emit('openFilesUploader')"><Upload/>上传</Button></div>
     </header>
     <div class="tools">
-      <form class="search" @submit.prevent="handleSearch"><button aria-label="Search"><Search/></button><input ref="search" type="text" v-model="searchQuery" :placeholder="advanced?'Search anywhere...':view?'Filter files...':'Search by prefix...'" aria-label="Search files"/><button v-if="searchQuery" type="button" @click="clearSearch" aria-label="Clear search"><X/></button><kbd v-else>/</kbd></form>
-      <button v-if="!view" class="icon-btn" aria-label="Search filters" :aria-pressed="advanced" @click="advanced=!advanced;clearSearch()"><SlidersHorizontal/></button>
-      <div class="grow"/><button v-if="!grid" class="icon-btn" aria-label="Manage columns" @click="columnsOpen=true"><Columns3/></button>
-      <div class="switcher"><button class="icon-btn" aria-label="List view" :aria-pressed="!grid" @click="grid&&toggleGrid()"><List/></button><button class="icon-btn" aria-label="Grid view" :aria-pressed="grid" @click="!grid&&toggleGrid()"><LayoutGrid/></button></div>
+      <form class="search" @submit.prevent="handleSearch"><button aria-label="搜索"><Search/></button><input ref="search" type="text" v-model="searchQuery" :placeholder="advanced?'全盘搜索…':view?'筛选文件…':'按前缀搜索…'" aria-label="搜索文件"/><button v-if="searchQuery" type="button" @click="clearSearch" aria-label="清除搜索"><X/></button><kbd v-else>/</kbd></form>
+      <button v-if="!view" class="icon-btn" aria-label="搜索筛选" :aria-pressed="advanced" @click="advanced=!advanced;clearSearch()"><SlidersHorizontal/></button>
+      <div class="grow"/><button v-if="!grid" class="icon-btn" aria-label="管理列" @click="columnsOpen=true"><Columns3/></button>
+      <div class="switcher"><button class="icon-btn" aria-label="列表视图" :aria-pressed="!grid" @click="grid&&toggleGrid()"><List/></button><button class="icon-btn" aria-label="网格视图" :aria-pressed="grid" @click="!grid&&toggleGrid()"><LayoutGrid/></button></div>
     </div>
     <form v-if="advanced" class="filters" @submit.prevent="handleSearch">
-      <UiField v-model="filters.extension" label="Extension"/><UiField type="number" min="0" v-model="filters.min" label="Min bytes"/><UiField type="number" min="0" v-model="filters.max" label="Max bytes"/>
-      <UiField type="date" label="From" v-model="filters.from"/><UiField type="date" label="Until" v-model="filters.until"/>
-      <label class="flex gap-2 items-center"><input type="checkbox" v-model="filters.recursive"/>Subfolders</label><Button>Apply filters</Button>
+      <UiField v-model="filters.extension" label="扩展名"/><UiField type="number" min="0" v-model="filters.min" label="最小字节数"/><UiField type="number" min="0" v-model="filters.max" label="最大字节数"/>
+      <UiField type="date" label="开始日期" v-model="filters.from"/><UiField type="date" label="结束日期" v-model="filters.until"/>
+      <label class="flex gap-2 items-center"><input type="checkbox" v-model="filters.recursive"/>包含子文件夹</label><Button>应用筛选</Button>
     </form>
     </template>
     <drag-and-drop ref="uploader">
       <template v-if="view!=='storage'">
-      <div v-if="selection.length" class="batch" role="toolbar" aria-label="Selected items"><strong>{{selection.length}} selected</strong>
+      <div v-if="selection.length" class="batch" role="toolbar" aria-label="已选项目"><strong>已选 {{selection.length}} 项</strong>
         <DownloadZip :bucket="selectedBucket" :rows="selection"/>
-        <template v-if="selection.every(row=>mainStore.canWrite(selectedBucket,row.key))"><Button v-for="action in ['Copy','Move','Delete']" :key="action" :variant="action==='Delete'?'destructive':'ghost'" :disabled="working" @click="batch(action)">{{action}}</Button></template>
-        <button class="icon-btn ml-auto" aria-label="Clear selection" @click="selection=[]"><X/></button></div>
+        <template v-if="selection.every(row=>mainStore.canWrite(selectedBucket,row.key))"><Button v-for="action in [{key:'Copy',label:'复制'},{key:'Move',label:'移动'},{key:'Delete',label:'删除'}]" :key="action.key" :variant="action.key==='Delete'?'destructive':'ghost'" :disabled="working" @click="batch(action.key)">{{action.label}}</Button></template>
+        <button class="icon-btn ml-auto" aria-label="清除选择" @click="selection=[]"><X/></button></div>
       <BrowserRows ref="table" :key="view" :recent="view==='recent'" :rows="displayRows" :bucket="selectedBucket" :selection="selection" :grid="grid" :loading="loading" :favorites="favorites" :modified="settings.modified" :size="settings.size" @open="openObject" @choose="chooseRow" @select="checkRow" @star="star" @menu="showMenu" @tile-key="tileKey" @all="selectAll" @move="moveDrop">
-        <div class="empty"><FolderOpen/><h2>{{view==='favorites'?'No favorites yet':view==='recent'?'No recent files':advanced||searchQuery?'No matches':'This folder is empty'}}</h2><p>{{view==='favorites'?'Star a file or folder to find it here.':view==='recent'?'Files you open appear here.':advanced||searchQuery?'Try a different query or check the next page.':mainStore.canWrite(selectedBucket,selectedFolder)?'Drag files here or use Upload.':''}}</p></div>
+        <div class="empty"><FolderOpen/><h2>{{view==='favorites'?'暂无收藏':view==='recent'?'暂无最近文件':advanced||searchQuery?'没有匹配结果':'此文件夹为空'}}</h2><p>{{view==='favorites'?'收藏文件或文件夹后会在这里显示。':view==='recent'?'打开过的文件会显示在这里。':advanced||searchQuery?'换个关键词试试，或查看下一页。':mainStore.canWrite(selectedBucket,selectedFolder)?'把文件拖到这里，或点击“上传”。':''}}</p></div>
       </BrowserRows>
-      <div v-if="loadingMore" class="skeleton"/><div v-if="!loading" class="summary"><span>{{displayRows.length}} {{displayRows.length===1?'item':'items'}}</span><button v-if="hasMore&&!loadingMore" @click="loadMoreFiles">Load next page</button><span class="desktop-only">Double-click to open · Space to preview</span></div>
+      <div v-if="loadingMore" class="skeleton"/><div v-if="!loading" class="summary"><span>{{displayRows.length}} 个项目</span><button v-if="hasMore&&!loadingMore" @click="loadMoreFiles">加载下一页</button><span class="desktop-only">双击打开 · 空格键预览</span></div>
       </template>
     </drag-and-drop>
     <Teleport to="body"><template v-if="menu"><div class="menu-shade" @click="menu=null" @contextmenu.prevent="menu=null"/><div class="menu context" ref="popup" :style="{left:menu.x+'px',top:menu.y+'px'}" @click="menu=null"><FileContextMenu :prop="menu" @openObject="openObject" @deleteObject="$refs.options.deleteObject" @renameObject="$refs.options.renameObject" @duplicateObject="$refs.options.duplicateObject" @updateMetadataObject="$refs.options.updateMetadataObject" @createShareLink="$refs.shareFile.openCreateShare"/></div></template></Teleport>
-    <UiModal v-model="columnsOpen" title="Columns"><div class="card p-5 space-y-4"><h2>Visible columns</h2><label class="flex gap-2 items-center"><input type="checkbox" v-model="settings.modified"/> Last Modified</label><label class="flex gap-2 items-center"><input type="checkbox" v-model="settings.size"/> Size</label><p class="muted">Drag a column divider to resize it on desktop.</p><Button data-dismiss>Done</Button></div></UiModal>
+    <UiModal v-model="columnsOpen" title="列"><div class="card p-5 space-y-4"><h2>可见列</h2><label class="flex gap-2 items-center"><input type="checkbox" v-model="settings.modified"/> 上次修改</label><label class="flex gap-2 items-center"><input type="checkbox" v-model="settings.size"/> 大小</label><p class="muted">在桌面端拖动列分隔线可调整列宽。</p><Button data-dismiss>完成</Button></div></UiModal>
     <file-preview ref="preview"/><file-options ref="options"/><share-file ref="shareFile"/>
   </div>
 </template>
@@ -357,6 +357,7 @@ export default defineComponent({
 		},
 		async batch(action, destination) {
 			// Captured now, as the user can navigate while this runs
+			const actionLabel = { Copy: "复制", Move: "移动", Delete: "删除" }[action] ?? action;
 			const bucket = this.selectedBucket;
 			const { options } = this.$refs;
 			const rows = [...this.selection];
@@ -366,10 +367,10 @@ export default defineComponent({
 				(await new Promise((resolve) =>
 					this.q
 						.dialog({
-							title: `${action} ${rows.length} selected items?`,
+							title: `${actionLabel} ${rows.length} 个已选项目？`,
 							message: deleting
-								? "Includes nested and hidden files."
-								: "Destination folder from bucket root (leave empty for root)",
+								? "包含嵌套文件和隐藏文件。"
+								: "目标文件夹（从存储桶根目录算起，留空表示根目录）",
 							...(deleting ? {} : { prompt: { model: "", type: "text" } }),
 							cancel: true,
 							persistent: true,
@@ -387,7 +388,7 @@ export default defineComponent({
 			) {
 				this.q.notify({
 					type: "negative",
-					message: "Choose a destination outside the selected folders",
+					message: "请选择所选文件夹之外的目标位置",
 				});
 				return;
 			}
@@ -434,12 +435,12 @@ export default defineComponent({
 						await apiHandler.deleteObject(row.key, bucket);
 				}
 				this.q.notify({
-					message: `${action}: ${done} processed, ${skipped} skipped`,
+					message: `${actionLabel}：已处理 ${done} 个，跳过 ${skipped} 个`,
 				});
 			} catch (error) {
 				this.q.notify({
 					type: "negative",
-					message: `${action} stopped after ${done}: ${error.message}`,
+					message: `${actionLabel} 在处理 ${done} 个后中止：${error.message}`,
 				});
 			} finally {
 				this.working = false;
@@ -615,7 +616,7 @@ export default defineComponent({
 				if (generation === this.generation)
 					this.q.notify({
 						type: "negative",
-						message: `Could not list files: ${error.message}`,
+						message: `无法列出文件：${error.message}`,
 					});
 			} finally {
 				if (generation === this.generation) this[flag] = false;

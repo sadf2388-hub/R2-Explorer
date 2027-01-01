@@ -34,7 +34,7 @@ async function render(number: number) {
 		task = source.render({ canvas: canvas.value, viewport });
 		await task.promise;
 	} catch {
-		if (generation === version) error.value = "Unable to display this page.";
+		if (generation === version) error.value = "无法显示此页。";
 	}
 }
 onMounted(async () => {
@@ -45,7 +45,7 @@ onMounted(async () => {
 		await render(1);
 	} catch {
 		error.value =
-			"Cannot preview this PDF. It may be damaged or password-protected.";
+			"无法预览此 PDF，文件可能已损坏或受密码保护。";
 	}
 });
 onBeforeUnmount(() => {
@@ -54,4 +54,4 @@ onBeforeUnmount(() => {
 	loading?.destroy();
 });
 </script>
-<template><p v-if="error" role="alert">{{error}}</p><div v-else><div class="flex items-center justify-center gap-3 mb-3" v-if="count>1"><button aria-label="Previous page" :disabled="page===1" @click="render(page-1)"><ChevronLeft/></button>{{page}} / {{count}}<button aria-label="Next page" :disabled="page===count" @click="render(page+1)"><ChevronRight/></button></div><canvas ref="canvas" class="w-full" aria-label="PDF preview"/></div></template>
+<template><p v-if="error" role="alert">{{error}}</p><div v-else><div class="flex items-center justify-center gap-3 mb-3" v-if="count>1"><button aria-label="上一页" :disabled="page===1" @click="render(page-1)"><ChevronLeft/></button>{{page}} / {{count}}<button aria-label="下一页" :disabled="page===count" @click="render(page+1)"><ChevronRight/></button></div><canvas ref="canvas" class="w-full" aria-label="PDF 预览"/></div></template>

@@ -2,31 +2,31 @@
   <section class="browser email">
     <template v-if="file">
       <div class="flex gap-2 mb-5">
-        <UiAction round icon="arrow_back" aria-label="Back" :to="{ name: `email-folder`, params: { bucket: $route.params.bucket, folder: $route.params.folder }}"/>
+        <UiAction round icon="arrow_back" aria-label="返回" :to="{ name: `email-folder`, params: { bucket: $route.params.bucket, folder: $route.params.folder }}"/>
         <template v-if="fileHead">
-          <UiAction v-if="fileHead.customMetadata.read === 'true'" round icon="mark_email_unread" aria-label="Mark email as unread" @click="markAsUnread"/>
-          <UiAction v-else round icon="mark_email_read" aria-label="Mark email as read" @click="markAsRead"/>
+          <UiAction v-if="fileHead.customMetadata.read === 'true'" round icon="mark_email_unread" aria-label="标记为未读" @click="markAsUnread"/>
+          <UiAction v-else round icon="mark_email_read" aria-label="标记为已读" @click="markAsRead"/>
         </template>
       </div>
       <h1 class="break-words">{{ file.subject }}</h1>
       <header class="email-meta">
         <div class="min-w-0 break-words">
           <div><strong>{{ file.from.name }}</strong> <span class="muted">&lt;{{ file.from.address }}&gt;</span></div>
-          <div class="muted">to {{ file.to[0]?.address }}</div>
+          <div class="muted">收件人 {{ file.to[0]?.address }}</div>
         </div>
         <time class="muted" :datetime="file.date">{{ new Date(file.date).toLocaleString() }}</time>
       </header>
-      <iframe v-if="srcdoc" ref="renderWindow" title="Email content" scrolling="no" @load="contentFinishedLoading"
+      <iframe v-if="srcdoc" ref="renderWindow" title="邮件内容" scrolling="no" @load="contentFinishedLoading"
               :srcdoc="srcdoc"
               sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin"
               csp="script-src 'none'"/>
       <div v-else class="whitespace-pre-wrap" v-text="file.text"></div>
       <section v-if="attachments.length" class="mt-6">
-        <h2 class="mb-3">Attachments</h2>
+        <h2 class="mb-3">附件</h2>
         <div class="attachments">
           <div v-for="attachment of attachments" :key="attachment.filename">
             <UiIcon name="description"/><span class="truncate grow" :title="attachment.filename">{{ attachment.filename }}</span>
-            <UiAction round icon="download" :aria-label="`Download ${attachment.filename}`" @click="downloadAtt(attachment)"/>
+            <UiAction round icon="download" :aria-label="`下载 ${attachment.filename}`" @click="downloadAtt(attachment)"/>
           </div>
         </div>
       </section>
@@ -156,7 +156,7 @@ export default defineComponent({
 				group: false,
 				icon: "done", // we add an icon
 				spinner: false, // we reset the spinner setting so the icon can be displayed
-				message: "Email marked as unread!",
+				message: "邮件已标记为未读！",
 				timeout: 2500, // we will timeout it in 2.5s
 			});
 		},
@@ -174,7 +174,7 @@ export default defineComponent({
 				group: false,
 				icon: "done", // we add an icon
 				spinner: false, // we reset the spinner setting so the icon can be displayed
-				message: "Email marked as read!",
+				message: "邮件已标记为已读！",
 				timeout: 2500, // we will timeout it in 2.5s
 			});
 		},
@@ -261,7 +261,7 @@ export default defineComponent({
 				setTimeout(() => URL.revokeObjectURL(url), 60000);
 			} catch {
 				this.q.notify({
-					message: "Cannot download attachment",
+					message: "无法下载附件",
 					type: "negative",
 				});
 			}

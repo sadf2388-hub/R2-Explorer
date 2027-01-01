@@ -24,7 +24,7 @@ export const useAuthStore = defineStore("auth", {
 				await useMainStore().loadServerConfigs(router, feedback);
 			} catch {
 				clearSession();
-				throw new Error("Invalid username or password");
+				throw new Error("用户名或密码不正确");
 			}
 			const target = form.remind ? localStorage : sessionStorage;
 			target.setItem(SESSION_KEY, token);

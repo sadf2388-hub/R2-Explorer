@@ -1,24 +1,24 @@
 <template>
   <div class="sidebar-content">
-    <div class="side-heading">Workspace</div>
-    <button class="create-btn" v-if="mainStore.canWrite(selectedBucket,folder) && selectedApp==='files'" @click="creating=!creating" :aria-expanded="creating"><Plus/>New<ChevronDown class="ml-auto"/></button>
-    <div v-else-if="!mainStore.canWrite(selectedBucket,folder)" class="read-only"><LockKeyhole/>Read only</div>
+    <div class="side-heading">工作区</div>
+    <button class="create-btn" v-if="mainStore.canWrite(selectedBucket,folder) && selectedApp==='files'" @click="creating=!creating" :aria-expanded="creating"><Plus/>新建<ChevronDown class="ml-auto"/></button>
+    <div v-else-if="!mainStore.canWrite(selectedBucket,folder)" class="read-only"><LockKeyhole/>只读</div>
     <div v-if="creating" class="menu create-menu" @click="creating=false" @keydown.esc="creating=false">
-      <button @click="$refs.createFile.open()"><FilePlus/>New File</button><button @click="$refs.createFolder.open()"><FolderPlus/>New Folder</button>
-      <hr/><button @click="$bus.emit('openFilesUploader')"><Upload/>Upload Files</button><button @click="$bus.emit('openFoldersUploader')"><FolderUp/>Upload Folders</button>
+      <button @click="$refs.createFile.open()"><FilePlus/>新建文件</button><button @click="$refs.createFolder.open()"><FolderPlus/>新建文件夹</button>
+      <hr/><button @click="$bus.emit('openFilesUploader')"><Upload/>上传文件</button><button @click="$bus.emit('openFoldersUploader')"><FolderUp/>上传文件夹</button>
     </div>
     <nav @click="$emit('navigate')">
-      <button :class="{current:selectedApp==='files'&&!$route.query.view}" @click="gotoFiles"><Files/>Files</button>
+      <button :class="{current:selectedApp==='files'&&!$route.query.view}" @click="gotoFiles"><Files/>文件</button>
       <button v-for="item in views" :key="item.name" :class="{current:$route.query.view===item.name}" @click="changeApp('files',item.name)"><component :is="item.icon"/>{{item.label}}</button>
-      <button v-if="mainStore.config.emailRouting!==false" :class="{current:selectedApp==='email'}" @click="gotoEmail"><Mail/>Email</button>
+      <button v-if="mainStore.config.emailRouting!==false" :class="{current:selectedApp==='email'}" @click="gotoEmail"><Mail/>邮件</button>
       <RecycleBin v-if="mainStore.config.recycleBin && mainStore.isAdmin(selectedBucket) && !mainStore.apiReadonly" :key="selectedBucket" :bucket="selectedBucket" @restored="$bus.emit('fetchFiles')"/>
     </nav>
-    <div class="side-heading">Buckets</div>
+    <div class="side-heading">存储桶</div>
     <nav @click="$emit('navigate')"><button v-for="bucket in mainStore.buckets" :key="bucket.name" :title="bucket.name" @click="$router.push({name:'files-home',params:{bucket:bucket.name}})"><Database/><span class="truncate">{{bucket.name}}</span><span v-if="selectedBucket===bucket.name" class="dot"/></button></nav>
     <div class="grow"/>
-    <div class="sidebar-bottom"><button @click="showInfo"><Info/>Info</button><span>v{{mainStore.version}}</span></div>
+    <div class="sidebar-bottom"><button @click="showInfo"><Info/>关于</button><span>v{{mainStore.version}}</span></div>
   </div>
-  <UiModal v-model="infoPopup" title="About"><div class="card p-5 space-y-3"><h2>Thank you for using R2-Explorer!</h2><p>You are running version <b>{{mainStore.version}}</b></p><p v-if="mainStore.auth">{{mainStore.auth.username}} · {{mainStore.auth.type}}</p><p v-else>Not authenticated</p><p v-if="updateAvailable"><a href="https://r2explorer.com/getting-started/updating-your-project/" target="_blank" rel="noopener">Update to {{latestVersion}}</a></p><h3>Server Configuration</h3><pre>{{JSON.stringify(mainStore.config,null,2)}}</pre><footer class="actions"><UiAction label="OK" data-dismiss/></footer></div></UiModal>
+  <UiModal v-model="infoPopup" title="关于"><div class="card p-5 space-y-3"><h2>感谢使用 R2-Explorer！</h2><p>当前版本为 <b>{{mainStore.version}}</b></p><p v-if="mainStore.auth">{{mainStore.auth.username}} · {{mainStore.auth.type}}</p><p v-else>未登录</p><p v-if="updateAvailable"><a href="https://r2explorer.com/getting-started/updating-your-project/" target="_blank" rel="noopener">更新到 {{latestVersion}}</a></p><h3>服务器配置</h3><pre>{{JSON.stringify(mainStore.config,null,2)}}</pre><footer class="actions"><UiAction label="确定" data-dismiss/></footer></div></UiModal>
   <create-folder ref="createFolder"/><create-file ref="createFile"/>
 </template>
 <script>
@@ -169,9 +169,9 @@ export default defineComponent({
 
 		return {
 			views: [
-				{ label: "Favorites", name: "favorites", icon: Star },
-				{ label: "Recent", name: "recent", icon: Clock },
-				{ label: "Storage", name: "storage", icon: HardDrive },
+				{ label: "收藏", name: "favorites", icon: Star },
+				{ label: "最近", name: "recent", icon: Clock },
+				{ label: "存储空间", name: "storage", icon: HardDrive },
 			],
 			mainStore,
 		};
