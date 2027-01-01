@@ -6,16 +6,20 @@ test("range selection, copy, move and delete", async ({ page, request }) => {
 	try {
 		await page.goto(`/${BUCKET}/files`);
 		const table = page.locator(".file-table");
-		const toolbar = page.getByRole("toolbar", { name: "Selected items" });
-		for (const action of ["Copy", "Move", "Delete"]) {
+		const toolbar = page.getByRole("toolbar", { name: "已选项目" });
+		for (const [label, folder] of [
+		["复制", "Copy"],
+		["移动", "Move"],
+		["删除", null],
+	] as const) {
 			await table.getByText(files[0]).click({ modifiers: ["Control"] });
 			await table.getByText(files[2]).click({ modifiers: ["Shift"] });
-			await expect(toolbar).toContainText("3 selected");
-			await toolbar.getByRole("button", { name: action, exact: true }).click();
-			if (action !== "Delete") await page.locator(".dialog input").fill(action);
-			await page.getByRole("button", { name: "OK" }).click();
+			await expect(toolbar).toContainText("已选 3 项");
+			await toolbar.getByRole("button", { name: label, exact: true }).click();
+			if (folder) await page.locator(".dialog input").fill(folder);
+			await page.getByRole("button", { name: "确定" }).click();
 			await expect(toolbar).toHaveCount(0);
-			if (action === "Move") await table.getByText("Move/").dblclick();
+			if (folder === "Move") await table.getByText("Move/").dblclick();
 		}
 		await expect(table.getByText(files[0])).toHaveCount(0);
 		for (const key of files)
@@ -38,13 +42,13 @@ test("deleting a folder named / keeps the rest of the bucket", async ({
 	for (const key of keys) await uploadFile(request, key, key);
 	try {
 		await page.goto(`/${BUCKET}/files`);
-		await page.getByLabel("Select /", { exact: true }).check();
+		await page.getByLabel("选择 /", { exact: true }).check();
 		await page
 			.getByRole("toolbar")
-			.getByRole("button", { name: "Delete" })
+			.getByRole("button", { name: "删除" })
 			.click();
-		await page.getByRole("button", { name: "OK" }).click();
-		await expect(page.getByLabel("Select /", { exact: true })).toHaveCount(0);
+		await page.getByRole("button", { name: "确定" }).click();
+		await expect(page.getByLabel("选择 /", { exact: true })).toHaveCount(0);
 		await expect(
 			page.locator(".file-table").getByText("e2e-slash.txt"),
 		).toBeVisible();
@@ -79,7 +83,7 @@ test("dragging into a folder keeps its exact key", async ({
 		await table
 			.getByText("doc", { exact: true })
 			.dragTo(table.getByText(/^docs\/?$/));
-		const ok = page.getByRole("button", { name: "OK" });
+		const ok = page.getByRole("button", { name: "确定" });
 		await ok.click({ timeout: 3000 }).catch(() => {});
 		await expect.poll(() => status("/docs/doc")).toBe(200);
 		expect(await status("/doc")).toBe(404);
@@ -104,15 +108,15 @@ test("editing metadata from search keeps the existing values", async ({
 			},
 		});
 		await page.goto(`/${BUCKET}/files`);
-		await page.getByLabel("Search filters").click();
-		await page.getByPlaceholder("Search anywhere...").fill("meta-search");
-		await page.getByText("Apply filters").click();
+		await page.getByLabel("搜索筛选").click();
+		await page.getByPlaceholder("全盘搜索…").fill("meta-search");
+		await page.getByText("应用筛选").click();
 		await page.getByText(key).first().click({ button: "right" });
-		await page.getByText("Update Metadata").click();
-		const save = page.getByRole("button", { name: "Update Metadata" });
+		await page.getByText("更新元数据").click();
+		const save = page.getByRole("button", { name: "更新元数据" });
 		await expect(save).toBeEnabled();
 		await save.click();
-		await expect(page.getByText("File Updated!")).toBeVisible();
+		await expect(page.getByText("文件已更新！")).toBeVisible();
 		const head = await (await request.get(`${url}/head`)).json();
 		expect(head.httpMetadata.contentType).toBe("text/markdown");
 		expect(head.customMetadata).toEqual({ owner: "me" });
@@ -137,14 +141,14 @@ test("editing the content from search keeps the metadata", async ({
 			data: { httpMetadata, customMetadata: { owner: "me" } },
 		});
 		await page.goto(`/${BUCKET}/files`);
-		await page.getByLabel("Search filters").click();
-		await page.getByPlaceholder("Search anywhere...").fill("content-search");
-		await page.getByText("Apply filters").click();
+		await page.getByLabel("搜索筛选").click();
+		await page.getByPlaceholder("全盘搜索…").fill("content-search");
+		await page.getByText("应用筛选").click();
 		await page.locator(".file-table").getByText(key).dblclick();
-		await page.getByRole("button", { name: "Edit", exact: true }).click();
+		await page.getByRole("button", { name: "编辑", exact: true }).click();
 		await page.locator("textarea").fill("after");
-		await page.getByRole("button", { name: "Save", exact: true }).click();
-		await expect(page.getByText("File updated!")).toBeVisible();
+		await page.getByRole("button", { name: "保存", exact: true }).click();
+		await expect(page.getByText("文件已更新！")).toBeVisible();
 		expect(await (await request.get(url)).text()).toBe("after");
 		const head = await (await request.get(`${url}/head`)).json();
 		expect(head.httpMetadata).toMatchObject(httpMetadata);

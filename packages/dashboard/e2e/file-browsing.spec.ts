@@ -20,9 +20,9 @@ test.describe("File browsing", () => {
 		await page.goto(`/${BUCKET}/files`);
 		await expect(page.locator(".file-table")).toBeVisible({ timeout: 10_000 });
 
-		await expect(page.locator("text=Name")).toBeVisible();
-		await expect(page.locator("text=Last Modified")).toBeVisible();
-		await expect(page.locator("text=Size")).toBeVisible();
+		await expect(page.locator("text=名称")).toBeVisible();
+		await expect(page.locator("text=上次修改")).toBeVisible();
+		await expect(page.locator("text=大小")).toBeVisible();
 	});
 });
 
@@ -60,7 +60,7 @@ test.describe("Sorting", () => {
 		});
 
 		// Click Name header to toggle sort direction
-		await page.locator("th:has-text('Name')").click();
+		await page.locator("th:has-text('名称')").click();
 
 		// After clicking, files should still be visible
 		await expect(page.locator("text=e2e-sort-aaa.txt")).toBeVisible();

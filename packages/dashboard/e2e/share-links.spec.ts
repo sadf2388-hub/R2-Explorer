@@ -18,13 +18,13 @@ test.describe("Share links", () => {
 		});
 
 		await page.locator("text=e2e-share-file.txt").click({ button: "right" });
-		await page.locator(".menu").getByText("Create Share Link").click();
+		await page.locator(".menu").getByText("创建分享链接").click();
 
 		// Share link dialog should open
-		await expect(page.locator("text=Share File")).toBeVisible({
+		await expect(page.locator("text=分享文件")).toBeVisible({
 			timeout: 5_000,
 		});
-		await expect(page.locator("text=Expires in")).toBeVisible();
+		await expect(page.locator("text=有效期")).toBeVisible();
 	});
 
 	test("creates a share link and shows the URL", async ({ page }) => {
@@ -34,15 +34,15 @@ test.describe("Share links", () => {
 		});
 
 		await page.locator("text=e2e-share-file.txt").click({ button: "right" });
-		await page.locator(".menu").getByText("Create Share Link").click();
-		await expect(page.locator("text=Share File")).toBeVisible({
+		await page.locator(".menu").getByText("创建分享链接").click();
+		await expect(page.locator("text=分享文件")).toBeVisible({
 			timeout: 5_000,
 		});
 
-		await page.getByRole("button", { name: "Create Link" }).click();
+		await page.getByRole("button", { name: "创建链接" }).click();
 
 		await expect(
-			page.locator(".dialog").locator("text=Share Link Created!"),
+			page.locator(".dialog").locator("text=分享链接已创建！"),
 		).toBeVisible({ timeout: 5_000 });
 	});
 
@@ -55,8 +55,8 @@ test.describe("Share links", () => {
 		});
 
 		await page.locator("text=e2e-share-file.txt").click({ button: "right" });
-		await page.locator(".menu").getByText("Create Share Link").click();
-		await expect(page.locator("text=Share File")).toBeVisible({
+		await page.locator(".menu").getByText("创建分享链接").click();
+		await expect(page.locator("text=分享文件")).toBeVisible({
 			timeout: 5_000,
 		});
 
@@ -76,11 +76,11 @@ test.describe("Share links", () => {
 			.last();
 		await maxDownloadsInput.fill("5");
 
-		await page.getByRole("button", { name: "Create Link" }).click();
+		await page.getByRole("button", { name: "创建链接" }).click();
 
 		// Share link should be created with URL shown
 		await expect(
-			page.locator(".dialog").locator("text=Share Link Created!"),
+			page.locator(".dialog").locator("text=分享链接已创建！"),
 		).toBeVisible({ timeout: 5_000 });
 	});
 
@@ -88,9 +88,9 @@ test.describe("Share links", () => {
 		await page.goto(`/${BUCKET}/files`);
 		await expect(page.locator(".file-table")).toBeVisible({ timeout: 10_000 });
 
-		await page.getByRole("button", { name: "Manage Shares" }).click();
+		await page.getByRole("button", { name: "管理分享链接" }).click();
 
-		await expect(page.locator("text=Manage Share Links")).toBeVisible({
+		await expect(page.locator("text=管理分享链接")).toBeVisible({
 			timeout: 5_000,
 		});
 	});
@@ -103,24 +103,24 @@ test.describe("Share links", () => {
 
 		// Create a share link first so there's something to show
 		await page.locator("text=e2e-share-file.txt").click({ button: "right" });
-		await page.locator(".menu").getByText("Create Share Link").click();
-		await expect(page.locator("text=Share File")).toBeVisible({
+		await page.locator(".menu").getByText("创建分享链接").click();
+		await expect(page.locator("text=分享文件")).toBeVisible({
 			timeout: 5_000,
 		});
-		await page.getByRole("button", { name: "Create Link" }).click();
+		await page.getByRole("button", { name: "创建链接" }).click();
 		await expect(
-			page.locator(".dialog").locator("text=Share Link Created!"),
+			page.locator(".dialog").locator("text=分享链接已创建！"),
 		).toBeVisible({ timeout: 5_000 });
 
 		// Close the create dialog
-		await page.getByRole("button", { name: "Close" }).click();
+		await page.getByRole("button", { name: "关闭" }).click();
 		await expect(page.locator(".dialog")).not.toBeVisible({
 			timeout: 3_000,
 		});
 
 		// Open manage shares
-		await page.getByRole("button", { name: "Manage Shares" }).click();
-		await expect(page.locator("text=Manage Share Links")).toBeVisible({
+		await page.getByRole("button", { name: "管理分享链接" }).click();
+		await expect(page.locator("text=管理分享链接")).toBeVisible({
 			timeout: 5_000,
 		});
 
@@ -131,7 +131,7 @@ test.describe("Share links", () => {
 
 		// Should show Active status
 		await expect(
-			page.locator(".dialog").locator("text=Active").first(),
+			page.locator(".dialog").locator("text=有效").first(),
 		).toBeVisible();
 	});
 
@@ -143,32 +143,32 @@ test.describe("Share links", () => {
 		});
 
 		await page.locator("text=e2e-share-file.txt").click({ button: "right" });
-		await page.locator(".menu").getByText("Create Share Link").click();
-		await expect(page.locator("text=Share File")).toBeVisible({
+		await page.locator(".menu").getByText("创建分享链接").click();
+		await expect(page.locator("text=分享文件")).toBeVisible({
 			timeout: 5_000,
 		});
-		await page.getByRole("button", { name: "Create Link" }).click();
+		await page.getByRole("button", { name: "创建链接" }).click();
 		await expect(
-			page.locator(".dialog").locator("text=Share Link Created!"),
+			page.locator(".dialog").locator("text=分享链接已创建！"),
 		).toBeVisible({ timeout: 5_000 });
 
 		// Close the create dialog
-		await page.getByRole("button", { name: "Close" }).click();
-		await expect(page.locator("text=Share File")).not.toBeVisible({
+		await page.getByRole("button", { name: "关闭" }).click();
+		await expect(page.locator("text=分享文件")).not.toBeVisible({
 			timeout: 3_000,
 		});
 
 		// Open manage shares
-		await page.getByRole("button", { name: "Manage Shares" }).click();
-		await expect(page.locator("text=Manage Share Links")).toBeVisible({
+		await page.getByRole("button", { name: "管理分享链接" }).click();
+		await expect(page.locator("text=管理分享链接")).toBeVisible({
 			timeout: 5_000,
 		});
 
-		const revoke = page.getByRole("button", { name: "Revoke share" });
+		const revoke = page.getByRole("button", { name: "撤销分享" });
 		await expect(revoke.first()).toBeVisible();
 		const count = await revoke.count();
 		await revoke.first().click();
-		await page.getByRole("button", { name: "OK" }).click();
+		await page.getByRole("button", { name: "确定" }).click();
 		await expect(revoke).toHaveCount(count - 1);
 	});
 });

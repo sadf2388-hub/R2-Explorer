@@ -14,12 +14,12 @@ test.describe("File operations", () => {
 			});
 
 			// Open the New menu in sidebar
-			await page.getByRole("button", { name: "New" }).click();
-			await page.getByText("New Folder").click();
+			await page.getByRole("button", { name: "新建" }).click();
+			await page.getByText("新建文件夹").click();
 
 			// Fill in folder name — input is inside the dialog
 			await page.locator(".dialog input").fill("e2e-new-folder");
-			await page.getByRole("button", { name: "Create" }).click();
+			await page.getByRole("button", { name: "创建" }).click();
 
 			// Folder should appear in file list
 			await expect(page.locator("text=e2e-new-folder/")).toBeVisible({
@@ -39,11 +39,11 @@ test.describe("File operations", () => {
 				timeout: 10_000,
 			});
 
-			await page.getByRole("button", { name: "New" }).click();
-			await page.getByText("New File").click();
+			await page.getByRole("button", { name: "新建" }).click();
+			await page.getByText("新建文件").click();
 
 			await page.locator(".dialog input").fill("e2e-new-file.txt");
-			await page.getByRole("button", { name: "Create" }).click();
+			await page.getByRole("button", { name: "创建" }).click();
 
 			// File should appear in listing
 			await expect(page.locator("text=e2e-new-file.txt")).toBeVisible({
@@ -65,12 +65,12 @@ test.describe("File operations", () => {
 
 			// Right-click to open context menu
 			await page.locator("text=e2e-delete-me.txt").click({ button: "right" });
-			await page.locator(".menu").getByText("Delete").click();
+			await page.locator(".menu").getByText("删除").click();
 
 			// Confirm deletion in dialog
 			await page
 				.locator(".dialog")
-				.getByRole("button", { name: "Delete" })
+				.getByRole("button", { name: "删除" })
 				.click();
 
 			// Wait for dialog to close
@@ -100,13 +100,13 @@ test.describe("File operations", () => {
 			});
 
 			await page.locator("text=e2e-old-name.txt").click({ button: "right" });
-			await page.getByText("Rename").click();
+			await page.getByText("重命名").click();
 
 			// Clear and type new name — input inside dialog
 			const input = page.locator(".dialog input");
 			await input.clear();
 			await input.fill("e2e-new-name.txt");
-			await page.getByRole("button", { name: "Rename" }).click();
+			await page.getByRole("button", { name: "重命名" }).click();
 
 			// New name should appear, old should disappear
 			await expect(page.locator("text=e2e-new-name.txt")).toBeVisible({
@@ -133,7 +133,7 @@ test.describe("File operations", () => {
 			});
 
 			await page.locator("text=e2e-copy-source.txt").click({ button: "right" });
-			await page.locator(".menu").getByText("Duplicate").click();
+			await page.locator(".menu").getByText("复制副本").click();
 
 			// Copy should appear in listing, original should still be there
 			await expect(page.locator("text=e2e-copy-source (copy).txt")).toBeVisible(
@@ -159,10 +159,10 @@ test.describe("File operations", () => {
 			});
 
 			await page.locator("text=e2e-delete-folder/").click({ button: "right" });
-			await page.locator(".menu").getByText("Delete").click();
+			await page.locator(".menu").getByText("删除").click();
 			await page
 				.locator(".dialog")
-				.getByRole("button", { name: "Delete" })
+				.getByRole("button", { name: "删除" })
 				.click();
 
 			// Wait for dialog to close

@@ -112,7 +112,7 @@ test.describe("Email", () => {
 
 		// After opening, the "mark as unread" button should appear
 		// (because the email was auto-marked as read)
-		const unreadBtn = page.locator('button[aria-label="Mark email as unread"]');
+		const unreadBtn = page.locator('button[aria-label="标记为未读"]');
 		await expect(unreadBtn).toBeVisible({ timeout: 10_000 });
 
 		// Click "mark as unread"
@@ -120,7 +120,7 @@ test.describe("Email", () => {
 
 		// After marking as unread, the "mark as read" button should appear
 		await expect(
-			page.locator('button[aria-label="Mark email as read"]'),
+			page.locator('button[aria-label="标记为已读"]'),
 		).toBeVisible({ timeout: 5_000 });
 	});
 
@@ -131,13 +131,13 @@ test.describe("Email", () => {
 		).toBeVisible({ timeout: 15_000 });
 
 		// Click Files button in sidebar
-		await page.getByRole("button", { name: "Files" }).click();
+		await page.getByRole("button", { name: "文件" }).click();
 
 		// Should be on the files page
 		await expect(page.locator(".file-table")).toBeVisible({ timeout: 10_000 });
 
 		// Click Email button to go back
-		await page.getByRole("button", { name: "Email" }).click();
+		await page.getByRole("button", { name: "邮件" }).click();
 
 		// Should be back on email page
 		await expect(
@@ -174,7 +174,7 @@ test.describe("Email", () => {
 			await expect
 				.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
 				.toBe(1);
-			const buttons = page.getByRole("button", { name: /^Download / });
+			const buttons = page.getByRole("button", { name: /^下载 / });
 			await expect(buttons).toHaveCount(2);
 			// Attachments must never open as a page with the dashboard's origin
 			const markup = await page.locator("iframe").getAttribute("srcdoc");
@@ -185,7 +185,7 @@ test.describe("Email", () => {
 			).toHaveCSS("color", "rgb(1, 2, 3)");
 			const download = page.waitForEvent("download");
 			await page
-				.getByRole("button", { name: "Download Relatório?.txt" })
+				.getByRole("button", { name: "下载 Relatório?.txt" })
 				.click();
 			const stream = await (await download).createReadStream();
 			const chunks: Buffer[] = [];
