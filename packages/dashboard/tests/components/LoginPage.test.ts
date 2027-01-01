@@ -10,12 +10,12 @@ describe("LoginPage", () => {
 		vi.clearAllMocks();
 	});
 
-	it("renders login form with Sign in title", async () => {
+	it("renders login form with 登录 title", async () => {
 		const wrapper = await mountWithContext(LoginPage, {
 			initialRoute: "/auth/login",
 		});
 
-		expect(wrapper.text()).toContain("Sign in");
+		expect(wrapper.text()).toContain("登录");
 	});
 
 	it("has remember me toggle defaulting to false", async () => {
@@ -71,7 +71,7 @@ describe("LoginPage", () => {
 		await wrapper.vm.onSubmit();
 		await flushPromises();
 
-		expect(wrapper.vm.showError).toBe("Invalid username or password");
+		expect(wrapper.vm.showError).toBe("用户名或密码不正确");
 	});
 
 	it("sets loading state during submit", async () => {

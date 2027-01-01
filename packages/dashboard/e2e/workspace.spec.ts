@@ -113,7 +113,7 @@ test("selection keyboard shortcuts require confirmation before deleting", async 
 	await expect(page.getByRole("toolbar")).toBeVisible();
 	await page.keyboard.press("Escape");
 	await expect(page.getByRole("toolbar")).toHaveCount(0);
-	await page.getByLabel(`Select ${file}`).check();
+	await page.getByLabel(`选择 ${file}`).check();
 	await page.keyboard.press("Delete");
 	await expect(
 		page.getByText("包含嵌套文件和隐藏文件。"),
