@@ -166,14 +166,14 @@ export default defineComponent({
 		generateCopyName: (key, isFolder) => {
 			if (isFolder) {
 				const base = key.replace(/\/$/, "");
-				return `${base} (副本)/`;
+				return `${base} (copy)/`;
 			}
 			const lastDot = key.lastIndexOf(".");
 			const lastSlash = key.lastIndexOf("/");
 			if (lastDot > lastSlash + 1) {
-				return `${key.substring(0, lastDot)} (副本)${key.substring(lastDot)}`;
+				return `${key.substring(0, lastDot)} (copy)${key.substring(lastDot)}`;
 			}
-			return `${key} (副本)`;
+			return `${key} (copy)`;
 		},
 		duplicateObject: async function (row) {
 			// The user can navigate to another bucket while this runs
