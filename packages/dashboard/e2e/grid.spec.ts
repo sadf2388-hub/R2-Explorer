@@ -16,7 +16,7 @@ test("grid loads a thumbnail and supports keyboard navigation", async ({
 	await uploadFile(request, "grid-text.txt", "keyboard preview");
 	try {
 		await page.goto(`/${BUCKET}/files`);
-		await page.getByRole("button", { name: "Grid view" }).click();
+		await page.getByRole("button", { name: "网格视图" }).click();
 		await page.reload();
 		const tile = page.locator(".file-tile").filter({ hasText: key });
 		await expect(tile.locator("img")).toHaveJSProperty("naturalWidth", 1);

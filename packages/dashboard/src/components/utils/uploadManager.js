@@ -180,7 +180,7 @@ function setLoaded(item, loaded) {
 }
 
 function throwIfAborted(signal) {
-	if (signal?.aborted) throw new Error("Upload interrupted");
+	if (signal?.aborted) throw new Error("上传已中断");
 }
 
 function wait(ms, signal) {
@@ -228,7 +228,7 @@ function withLock(item, operation) {
 		STORAGE_PREFIX + item.id,
 		{ ifAvailable: true },
 		(lock) => {
-			if (!lock) throw new Error("This upload is active in another tab");
+			if (!lock) throw new Error("此上传正在另一个标签页中进行");
 			return operation();
 		},
 	);
@@ -304,9 +304,7 @@ async function transferMultipart(item, signal) {
 		const record = load(item.id);
 		if (!record) {
 			resetSession(item);
-			throw new Error(
-				"Upload was finished or cancelled in another tab. Retry to upload it again",
-			);
+			throw new Error("上传已在另一个标签页中完成或取消，请重新上传");
 		}
 		item.parts = record.parts;
 		item.completion = record.completion;
@@ -338,7 +336,7 @@ async function transferMultipart(item, signal) {
 				.slice(0, 1)
 				.arrayBuffer()
 				.catch(() => {
-					throw new Error("File was moved or changed since it was selected");
+					throw new Error("文件自选择后已被移动或修改");
 				});
 
 			const { data } = await withRetry(() => {
@@ -364,7 +362,7 @@ async function transferMultipart(item, signal) {
 	} catch (e) {
 		if (/upload does not exist|NoSuchUpload/i.test(errorMessage(e))) {
 			resetSession(item);
-			throw new Error("Upload expired. Retry to start from the beginning");
+			throw new Error("上传已过期，请重试以从头开始");
 		}
 		throw e;
 	}
@@ -485,7 +483,7 @@ export async function attachFile(item, file) {
 	const valid = await matches(item, file).catch(() => false);
 	if (item.status !== "needs-file") return;
 	if (!valid) {
-		item.error = `"${file.name}" is not the same file, or it was modified. Select the original "${item.name}"`;
+		item.error = `"${file.name}" 不是同一文件，或已被修改。请选择原文件 "${item.name}"`;
 		return;
 	}
 	item.file = file;
@@ -536,7 +534,7 @@ export async function cancel(item) {
 		removeItem(item);
 	} catch (e) {
 		item.status = "error";
-		item.error = `Unable to cancel: ${errorMessage(e)}`;
+		item.error = `无法取消：${errorMessage(e)}`;
 	}
 }
 

@@ -24,16 +24,16 @@ const mainStore = useMainStore();
 defineEmits(["toggle", "commands"]);
 </script>
 <template>
-  <button class="icon-btn" aria-label="Toggle sidebar" @click="$emit('toggle')"><PanelLeft/></button>
+  <button class="icon-btn" aria-label="切换侧边栏" @click="$emit('toggle')"><PanelLeft/></button>
   <div class="brand"><span><Box/></span>R2-Explorer</div>
   <BucketPicker v-if="mainStore.buckets.length>1"/>
   <div class="grow"/>
-  <button v-if="mainStore.auth?.type==='basic-auth'" @click="useAuthStore().LogOut($router)">Sign out</button>
-  <RouterLink v-if="mainStore.canSignIn" :to="{name:'login'}">Sign in</RouterLink>
-  <button class="commands" aria-label="Command palette" @click="$emit('commands')"><Command/><span>Commands</span><kbd>Ctrl K</kbd></button>
-  <DropdownMenuRoot><DropdownMenuTrigger class="icon-btn" aria-label="Appearance"><component :is="theme==='light'?Sun:theme==='dark'?Moon:Monitor"/></DropdownMenuTrigger>
+  <button v-if="mainStore.auth?.type==='basic-auth'" @click="useAuthStore().LogOut($router)">退出登录</button>
+  <RouterLink v-if="mainStore.canSignIn" :to="{name:'login'}">登录</RouterLink>
+  <button class="commands" aria-label="命令面板" @click="$emit('commands')"><Command/><span>命令</span><kbd>Ctrl K</kbd></button>
+  <DropdownMenuRoot><DropdownMenuTrigger class="icon-btn" aria-label="外观"><component :is="theme==='light'?Sun:theme==='dark'?Moon:Monitor"/></DropdownMenuTrigger>
     <DropdownMenuPortal><DropdownMenuContent class="menu" align="end" :side-offset="6">
-      <DropdownMenuItem v-for="(label,id) in {auto:'System',light:'Light',dark:'Dark'}" :key="id" @select="choose(id)">{{label}}<Check v-if="theme===id" class="ml-auto"/></DropdownMenuItem>
+      <DropdownMenuItem v-for="(label,id) in {auto:'跟随系统',light:'浅色',dark:'深色'}" :key="id" @select="choose(id)">{{label}}<Check v-if="theme===id" class="ml-auto"/></DropdownMenuItem>
     </DropdownMenuContent></DropdownMenuPortal>
   </DropdownMenuRoot>
 </template>

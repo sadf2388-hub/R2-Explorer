@@ -1,12 +1,12 @@
 <template>
-  <button @click="load()"><Trash2/>Recycle bin</button>
+  <button @click="load()"><Trash2/>回收站</button>
   <UiModal v-model="open"><article class="card" style="width:600px;max-width:95vw">
-    <section class="section text-h6">Recycle bin</section>
+    <section class="section text-h6">回收站</section>
     <div class="items" separator>
       <div class="list-item" v-for="item in items" :key="item.id"><span style="overflow-wrap:anywhere">{{item.key}}<span class="item-label">{{new Date(item.deleted).toLocaleString()}}</span></span>
-        <span><UiAction flat color="primary" label="Restore" :disable="busy" @click="restore(item)" /></span></div>
+        <span><UiAction flat color="primary" label="恢复" :disable="busy" @click="restore(item)" /></span></div>
     </div>
-    <footer class="actions"><UiAction v-if="cursor" flat label="More" @click="load(cursor)" :disable="busy"/><span class="grow"/><UiAction flat label="Close" data-dismiss/></footer>
+    <footer class="actions"><UiAction v-if="cursor" flat label="更多" @click="load(cursor)" :disable="busy"/><span class="grow"/><UiAction flat label="关闭" data-dismiss/></footer>
   </article></UiModal>
 </template>
 <script setup>
@@ -30,7 +30,7 @@ async function load(next) {
 		cursor.value = data.cursor;
 		open.value = true;
 	} catch {
-		q.notify({ type: "negative", message: "Unable to load recycle bin" });
+		q.notify({ type: "negative", message: "无法加载回收站" });
 	} finally {
 		busy.value = false;
 	}
@@ -44,10 +44,7 @@ async function restore({ id }) {
 	} catch (e) {
 		q.notify({
 			type: "negative",
-			message:
-				e.response?.status === 409
-					? "Name conflict: restore skipped"
-					: "Restore failed",
+			message: e.response?.status === 409 ? "名称冲突：已跳过恢复" : "恢复失败",
 		});
 	} finally {
 		busy.value = false;

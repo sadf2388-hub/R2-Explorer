@@ -7,12 +7,12 @@ test("mobile theme persists and follows system preference", async ({
 	await page.goto("/");
 	const body = page.locator("body");
 	await expect(body).toHaveClass(/body--dark/);
-	for (const name of ["Light", "Dark", "System"]) {
-		await page.getByRole("button", { name: "Appearance" }).click();
+	for (const name of ["浅色", "深色", "跟随系统"]) {
+		await page.getByRole("button", { name: "外观" }).click();
 		await page.locator(".menu").getByText(name).click();
 		await page.reload();
 		await expect(body).toHaveClass(
-			name === "Light" ? /body--light/ : /body--dark/,
+			name === "浅色" ? /body--light/ : /body--dark/,
 		);
 	}
 	await page.emulateMedia({ colorScheme: "light" });

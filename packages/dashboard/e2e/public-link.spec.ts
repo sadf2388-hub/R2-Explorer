@@ -12,9 +12,9 @@ test("copies safe public links in three formats", async ({
 	try {
 		await page.goto(`/${BUCKET}/files`);
 		for (const [name, value] of [
-			["Copy Public URL", href],
-			["Copy as Markdown", `[café #1 \\& 2.txt](<${href}>)`],
-			["Copy as HTML", `<a href="${href}">café #1 &amp; 2.txt</a>`],
+			["复制公开链接", href],
+			["复制为Markdown", `[café #1 \\& 2.txt](<${href}>)`],
+			["复制为HTML", `<a href="${href}">café #1 &amp; 2.txt</a>`],
 		]) {
 			await page
 				.locator(".file-table")

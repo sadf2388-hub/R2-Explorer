@@ -35,12 +35,12 @@ describe("encode / decode", () => {
 });
 
 describe("bytesToSize", () => {
-	it("returns '0 Byte' for 0", () => {
-		expect(bytesToSize(0)).toBe("0 Byte");
+	it("returns '0 字节' for 0", () => {
+		expect(bytesToSize(0)).toBe("0 字节");
 	});
 
 	it("returns bytes for small values", () => {
-		expect(bytesToSize(500)).toBe("500 Bytes");
+		expect(bytesToSize(500)).toBe("500 字节");
 	});
 
 	it("converts to KB", () => {

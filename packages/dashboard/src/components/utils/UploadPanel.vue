@@ -1,7 +1,7 @@
 <template>
   <article class="card upload-panel" v-if="uploads.items.length > 0" data-testid="upload-panel">
     <section class="section py-2 text-subtitle2">
-      <button class="flex items-center justify-between w-full" :aria-expanded="!collapsed" @click="collapsed=!collapsed">Uploads ({{ uploads.items.length }}) <span>{{collapsed?"Expand":"Minimize"}}</span></button>
+      <button class="flex items-center justify-between w-full" :aria-expanded="!collapsed" @click="collapsed=!collapsed">上传（{{ uploads.items.length }}）<span>{{collapsed?"展开":"收起"}}</span></button>
     </section>
     <hr />
     <div v-show="!collapsed" separator class="items upload-list">
@@ -11,7 +11,7 @@
           <progress max="1"
             :value="progress(item)"
             :color="item.status === 'error' ? 'negative' : 'primary'"
-            :aria-label="`Upload progress of ${item.name}`"
+            :aria-label="`上传进度：${item.name}`"
             class="my-1"
           />
           <span class="item-label" data-testid="upload-status">{{ describe(item) }}</span>
@@ -21,23 +21,23 @@
           <div class="row no-wrap">
             <UiAction
               v-if="['queued', 'uploading'].includes(item.status)"
-              flat round dense icon="pause" title="Pause" aria-label="Pause upload" @click="pause(item)"
+              flat round dense icon="pause" title="暂停" aria-label="暂停上传" @click="pause(item)"
             />
             <UiAction
               v-if="item.status === 'paused'"
-              flat round dense icon="play_arrow" title="Resume" aria-label="Resume upload" @click="resume(item)"
+              flat round dense icon="play_arrow" title="继续" aria-label="继续上传" @click="resume(item)"
             />
             <UiAction
               v-if="item.status === 'error'"
-              flat round dense icon="refresh" title="Retry" aria-label="Retry upload" @click="resume(item)"
+              flat round dense icon="refresh" title="重试" aria-label="重试上传" @click="resume(item)"
             />
             <UiAction
               v-if="item.status === 'needs-file'"
-              flat round dense icon="attach_file" title="Select file to resume" aria-label="Select file to resume"
+              flat round dense icon="attach_file" title="选择文件以继续上传" aria-label="选择文件以继续上传"
               @click="selectFile(item)"
             />
             <UiAction
-              flat round dense icon="close" title="Cancel" aria-label="Cancel upload"
+              flat round dense icon="close" title="取消" aria-label="取消上传"
               :disable="['completing', 'cancelling'].includes(item.status)"
               @click="cancel(item)"
             />
@@ -53,20 +53,20 @@ import { bytesToSize } from "src/appUtils";
 import { attachFile, cancel, pause, resume, uploads } from "./uploadManager";
 
 const LABELS = {
-	queued: "Waiting",
-	completing: "Finishing",
-	paused: "Paused",
-	error: "Failed",
-	"needs-file": "Select the same file to resume",
-	cancelling: "Cancelling",
+	queued: "等待中",
+	completing: "即将完成",
+	paused: "已暂停",
+	error: "失败",
+	"needs-file": "请选择同一文件以继续上传",
+	cancelling: "正在取消",
 };
 
 function formatDuration(seconds) {
 	const total = Math.ceil(seconds);
 	const hours = Math.floor(total / 3600);
 	const minutes = Math.floor((total % 3600) / 60);
-	if (hours > 0) return `${hours}h ${minutes}m`;
-	return minutes > 0 ? `${minutes}m ${total % 60}s` : `${total}s`;
+	if (hours > 0) return `${hours}小时${minutes}分钟`;
+	return minutes > 0 ? `${minutes}分${total % 60}秒` : `${total}秒`;
 }
 
 export default {
@@ -89,7 +89,7 @@ export default {
 			const eta = formatDuration((item.size - item.loaded) / item.speed);
 			// bytesToSize doesn't support values below 1
 			const speed = bytesToSize(Math.max(1, item.speed));
-			return `${percent} · ${speed}/s · ${eta} left`;
+			return `${percent} · ${speed}/秒 · 剩余 ${eta}`;
 		},
 		selectFile(item) {
 			// Kept in the instance so it isn't garbage collected while choosing

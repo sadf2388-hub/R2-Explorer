@@ -1,7 +1,7 @@
 <template>
   <UiModal
     v-model="open"
-    side title="File preview"
+    side title="文件预览"
     @hide="close"
   >
     <article class="card flex column">
@@ -10,11 +10,11 @@
         <div class="truncate grow" :title="filename">{{ filename }}</div>
 
         <template v-if="editMode">
-          <UiAction icon="delete" label="Cancel" size="md" class="ml-4" color="red" dense @click="cancelEdit" />
-          <UiAction icon="save" label="Save" size="md" class="ml-4" color="green" dense @click="saveEdit" />
+          <UiAction icon="delete" label="取消" size="md" class="ml-4" color="red" dense @click="cancelEdit" />
+          <UiAction icon="save" label="保存" size="md" class="ml-4" color="green" dense @click="saveEdit" />
         </template>
         <template v-else>
-          <UiAction v-if="['text','markdown','csv','html','json'].includes(type) && mainStore.canWrite($route.params.bucket,file?.key)" icon="edit" label="Edit" size="md" class="ml-4" color="orange" dense @click="enableEdit" />
+          <UiAction v-if="['text','markdown','csv','html','json'].includes(type) && mainStore.canWrite($route.params.bucket,file?.key)" icon="edit" label="编辑" size="md" class="ml-4" color="orange" dense @click="enableEdit" />
         </template>
 
         <span class="grow" />
@@ -38,7 +38,7 @@
             <div class="flex column" style="height: 100%">
               <article class="card bg-muted" flat square>
                 <section class="section">
-                  Saving replaces the current file.
+                  保存将替换当前文件。
                 </section>
               </article>
               <div class="file-edit">
@@ -64,7 +64,7 @@
             <div class="text-center">
               <audio controls>
                 <source :src="fileData">
-                Your browser does not support the audio element.
+                您的浏览器不支持音频元素。
               </audio>
             </div>
           </template>
@@ -73,7 +73,7 @@
             <div class="text-center">
               <video controls style="max-width: 100%; height: auto">
                 <source :src="fileData">
-                Your browser does not support the video tag.
+                您的浏览器不支持视频标签。
               </video>
             </div>
           </template>
@@ -110,7 +110,7 @@
             <div class="flex column" style="height: 100%; flex-wrap: nowrap; max-width: 100%; line-break: anywhere;">
               <article class="card bg-muted" flat square>
                 <section class="section">
-                  Unknown file type. Showing plain text.
+                  未知文件类型，显示为纯文本。
                 </section>
               </article>
               <div class="file-edit">
@@ -235,7 +235,7 @@ export default {
 		async openFile(file) {
 			if (file.sizeRaw > 200 * 1024 * 1024) {
 				this.q.notify({
-					message: "File is too big to preview.",
+					message: "文件太大，无法预览。",
 					color: "orange",
 				});
 
@@ -289,7 +289,7 @@ export default {
 				if (controller.signal.aborted) return;
 				if (!response) {
 					this.q.notify({
-						message: "Cannot download preview",
+						message: "无法下载预览",
 						type: "negative",
 					});
 					this.open = false;
@@ -358,7 +358,7 @@ export default {
 			let result = "";
 			const rows = text.split("\n");
 			if (rows.length === 0) {
-				return "<h2>Empty csv</h2>";
+				return "<h2>空 CSV</h2>";
 			}
 
 			for (const [index, row] of rows.entries()) {
@@ -413,7 +413,7 @@ export default {
 			if (!isValid) {
 				this.q.notify({
 					type: "negative",
-					message: `Content is not valid ${this.type}.`,
+					message: `内容不是有效的 ${this.type}。`,
 				});
 				return;
 			}
@@ -421,7 +421,7 @@ export default {
 			const notif = this.q.notify({
 				group: false,
 				spinner: true,
-				message: "Updating file...",
+				message: "正在更新文件…",
 				caption: "0%",
 				timeout: 0,
 			});
@@ -455,7 +455,7 @@ export default {
 					type: "negative",
 					spinner: false,
 					caption: "",
-					message: `Could not update the file: ${error.message}`,
+					message: `无法更新文件：${error.message}`,
 					timeout: 5000,
 				});
 				return;
@@ -465,7 +465,7 @@ export default {
 				icon: "done", // we add an icon
 				spinner: false, // we reset the spinner setting so the icon can be displayed
 				caption: "100%",
-				message: "File updated!",
+				message: "文件已更新！",
 				timeout: 5000, // we will timeout it in 5s
 			});
 

@@ -85,20 +85,20 @@ export const timeSince = (date) => {
 	interval = seconds / 3600;
 	if (interval > 1) {
 		calc = Math.floor(interval);
-		return calc + (calc === 1 ? " hour" : " hours");
+		return `${calc} 小时`;
 	}
 	interval = seconds / 60;
 	if (interval > 1) {
 		calc = Math.floor(interval);
-		return calc + (calc === 1 ? " minute" : " minutes");
+		return `${calc} 分钟`;
 	}
 
 	calc = Math.floor(interval);
-	return calc + (calc === 1 ? " second" : " seconds");
+	return `${calc} 秒`;
 };
 export const bytesToSize = (bytes) => {
-	const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
-	if (bytes === 0) return "0 Byte";
+	const sizes = ["字节", "KB", "MB", "GB", "TB"];
+	if (bytes === 0) return "0 字节";
 	const i = Number.parseInt(Math.floor(Math.log(bytes) / Math.log(1024)));
 	return `${Math.round(bytes / 1024 ** i, 2)} ${sizes[i]}`;
 };

@@ -94,7 +94,7 @@ test.describe("Resumable uploads", () => {
 
 	async function reselect(page: Page, target: string) {
 		const chooser = page.waitForEvent("filechooser");
-		await page.getByRole("button", { name: "Select file to resume" }).click();
+		await page.getByRole("button", { name: "选择文件以继续上传" }).click();
 		await (await chooser).setFiles(target);
 	}
 
@@ -104,7 +104,7 @@ test.describe("Resumable uploads", () => {
 
 		const item = page.getByTestId("upload-item");
 		await expect(item.getByTestId("upload-status")).toHaveText(
-			"Select the same file to resume · 80%",
+			"请选择同一文件以继续上传 · 80%",
 		);
 
 		// Same name, size and date, but different contents
@@ -115,12 +115,12 @@ test.describe("Resumable uploads", () => {
 		fs.truncateSync(other, 10 * MB);
 		fs.utimesSync(other, MODIFIED, MODIFIED);
 		await reselect(page, other);
-		await expect(item.getByRole("alert")).toContainText("is not the same file");
+		await expect(item.getByRole("alert")).toContainText("不是同一文件");
 		expect(state.parts).toEqual([1, 2]);
 
 		state.holdPart2 = false;
 		await reselect(page, file);
-		await expect(page.getByText("File uploaded!")).toBeVisible();
+		await expect(page.getByText("文件已上传！")).toBeVisible();
 		await expect(item).toHaveCount(0);
 
 		expect(state.created).toBe(1);
@@ -138,13 +138,13 @@ test.describe("Resumable uploads", () => {
 	test("pauses, resumes and retries failed parts", async ({ page }) => {
 		const state = await startUpload(page);
 
-		await page.getByRole("button", { name: "Pause upload" }).click();
-		await expect(page.getByTestId("upload-status")).toHaveText("Paused · 80%");
+		await page.getByRole("button", { name: "暂停上传" }).click();
+		await expect(page.getByTestId("upload-status")).toHaveText("已暂停 · 80%");
 
 		state.holdPart2 = false;
 		state.failPart2 = 1;
-		await page.getByRole("button", { name: "Resume upload" }).click();
-		await expect(page.getByText("File uploaded!")).toBeVisible({
+		await page.getByRole("button", { name: "继续上传" }).click();
+		await expect(page.getByText("文件已上传！")).toBeVisible({
 			timeout: 15_000,
 		});
 		expect(state.parts).toEqual([1, 2, 2, 2]);
@@ -153,7 +153,7 @@ test.describe("Resumable uploads", () => {
 	test("cancels and cleans up the upload", async ({ page }) => {
 		const state = await startUpload(page);
 
-		await page.getByRole("button", { name: "Cancel upload" }).click();
+		await page.getByRole("button", { name: "取消上传" }).click();
 		await expect(page.getByTestId("upload-item")).toHaveCount(0);
 		expect(state.aborted).toEqual([
 			{ key: btoa(NAME), uploadId: "e2e-upload" },

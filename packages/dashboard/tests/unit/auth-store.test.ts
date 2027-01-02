@@ -101,7 +101,7 @@ describe("auth-store", () => {
 					password: "wrong",
 					remind: false,
 				}),
-			).rejects.toThrow("Invalid username or password");
+			).rejects.toThrow("用户名或密码不正确");
 
 			expect(api.defaults.headers.common["Authorization"]).toBeUndefined();
 		});

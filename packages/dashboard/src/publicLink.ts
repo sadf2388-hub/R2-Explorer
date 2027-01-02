@@ -14,7 +14,7 @@ export function publicLink(
 		url.hash ||
 		parts.some((part) => part === "." || part === "..")
 	)
-		throw new Error("Unsupported public URL or path");
+		throw new Error("不支持的公开链接或路径");
 	url.pathname = `${url.pathname.replace(/\/+$/, "")}/${parts.map(encodeURIComponent).join("/")}`;
 	const label = parts.at(-1) ?? "";
 	if (format === "HTML") {

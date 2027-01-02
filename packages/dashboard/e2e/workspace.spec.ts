@@ -17,29 +17,29 @@ test.afterEach(async ({ request }) => {
 test("login lands directly on files and signs out", async ({ page }) => {
 	await page.setExtraHTTPHeaders({ "x-test-login": "on" });
 	await page.goto("/");
-	await page.getByLabel("Username").fill("member");
-	await page.getByLabel("Password").fill("test-only");
-	await button(page, "Sign in").click();
+	await page.getByLabel("用户名").fill("member");
+	await page.getByLabel("密码").fill("test-only");
+	await button(page, "登录").click();
 	await expect(row(page, file)).toBeVisible();
 	await page.reload();
 	await expect(row(page, file)).toBeVisible();
-	await button(page, "Sign out").click();
-	await expect(page.getByLabel("Username")).toBeVisible();
+	await button(page, "退出登录").click();
+	await expect(page.getByLabel("用户名")).toBeVisible();
 });
 test("favorites and recent survive reload; preview preserves the current view", async ({
 	page,
 }) => {
 	await page.goto(root);
-	await button(page, `Favorite ${file}`).click();
-	await button(page, "Favorites").click();
+	await button(page, `收藏 ${file}`).click();
+	await button(page, "收藏").click();
 	await page.reload();
 	await expect(row(page, file)).toBeVisible();
 	await expect(row(page, dest)).toHaveCount(0);
 	await row(page, file).press("Space");
 	await expect(page.locator(".sheet")).toContainText("Explorer workspace");
 	await page.keyboard.press("Escape");
-	await expect(page.getByRole("heading", { name: "Favorites" })).toBeVisible();
-	await button(page, "Recent").click();
+	await expect(page.getByRole("heading", { name: "收藏" })).toBeVisible();
+	await button(page, "最近").click();
 	await expect(row(page, file)).toBeVisible();
 	await page.reload();
 	await expect(row(page, file)).toBeVisible();
@@ -50,29 +50,29 @@ test("command palette keyboard navigation opens storage, search and file actions
 	await page.goto(root);
 	await expect(row(page, file)).toBeVisible();
 	await page.keyboard.press("Control+k");
-	const search = page.getByLabel("Find a command");
-	await search.fill("storage");
+	const search = page.getByLabel("查找命令");
+	await search.fill("存储");
 	await search.press("ArrowDown");
 	await search.press("Enter");
-	await expect(page.getByText("Largest files")).toBeVisible();
+	await expect(page.getByText("最大文件")).toBeVisible();
 	await expect(
 		page.locator(".storage-item").filter({ hasText: file }),
 	).toBeVisible();
-	await button(page, "Files").click();
+	await button(page, "文件").click();
 	await page.keyboard.press("/");
-	await expect(page.getByLabel("Search files", { exact: true })).toBeFocused();
+	await expect(page.getByLabel("搜索文件", { exact: true })).toBeFocused();
 	await row(page, file).click();
 	await page.keyboard.press("F2");
-	await expect(page.getByLabel("File name")).toHaveValue(file);
+	await expect(page.getByLabel("文件名")).toHaveValue(file);
 	await page.keyboard.press("Escape");
 	await page.keyboard.press("Control+k");
-	await page.getByRole("option", { name: "New folder" }).click();
-	await expect(page.getByText("New Folder Name")).toBeVisible();
+	await page.getByRole("option", { name: "新建文件夹" }).click();
+	await expect(page.getByText("新建文件夹名")).toBeVisible();
 });
 test("resizes and hides columns persistently", async ({ page }) => {
 	await page.goto(root);
-	const divider = page.getByTitle("Resize Last Modified");
-	const cell = page.getByRole("columnheader", { name: "Last Modified" });
+	const divider = page.getByTitle("调整上次修改列宽");
+	const cell = page.getByRole("columnheader", { name: "上次修改" });
 	const box = await divider.boundingBox();
 	expect(box).not.toBeNull();
 	const before = await cell.evaluate((e) => e.clientWidth);
@@ -83,13 +83,13 @@ test("resizes and hides columns persistently", async ({ page }) => {
 	await expect
 		.poll(() => cell.evaluate((e) => e.clientWidth))
 		.toBeGreaterThan(before);
-	await button(page, "Manage columns").click();
-	await page.getByLabel("Size", { exact: true }).uncheck();
-	await button(page, "Done").click();
+	await button(page, "管理列").click();
+	await page.getByLabel("大小", { exact: true }).uncheck();
+	await button(page, "完成").click();
 	await page.reload();
 	await expect(cell).toBeVisible();
 	expect(await cell.evaluate((e) => e.clientWidth)).toBeGreaterThan(before);
-	await expect(page.getByRole("columnheader", { name: "Size" })).toHaveCount(0);
+	await expect(page.getByRole("columnheader", { name: "大小" })).toHaveCount(0);
 });
 test("dragging a file into a folder moves its bytes, not a local upload", async ({
 	page,
@@ -113,12 +113,12 @@ test("selection keyboard shortcuts require confirmation before deleting", async 
 	await expect(page.getByRole("toolbar")).toBeVisible();
 	await page.keyboard.press("Escape");
 	await expect(page.getByRole("toolbar")).toHaveCount(0);
-	await page.getByLabel(`Select ${file}`).check();
+	await page.getByLabel(`选择 ${file}`).check();
 	await page.keyboard.press("Delete");
 	await expect(
-		page.getByText("Includes nested and hidden files."),
+		page.getByText("包含嵌套文件和隐藏文件。"),
 	).toBeVisible();
-	await button(page, "Cancel").click();
+	await button(page, "取消").click();
 	await expect(row(page, file)).toBeVisible();
 });
 test("shows skeleton until list resolves; handles an invalid PDF", async ({
@@ -138,7 +138,7 @@ test("shows skeleton until list resolves; handles an invalid PDF", async ({
 		await expect(page.locator(".rows-shell .skeleton").first()).toBeVisible();
 		release();
 		await row(page, pdf).dblclick();
-		await expect(page.getByRole("alert")).toContainText("Cannot preview");
+		await expect(page.getByRole("alert")).toContainText("无法预览");
 	} finally {
 		release();
 		await deleteObject(request, pdf);
@@ -159,8 +159,8 @@ for (const width of [320, 390, 768, 1024, 1440])
 		expect(a!.x + a!.width).toBeLessThan(b!.x);
 		await checkbox.check();
 		await expect(page.getByRole("toolbar")).toBeVisible();
-		await button(page, `Actions for ${file}`).click();
-		await page.getByText("Create Share Link").click();
+		await button(page, `${file} 的操作`).click();
+		await page.getByText("创建分享链接").click();
 		await expect(page.locator(".dialog")).toBeVisible();
 		expect(
 			await page.evaluate(() =>
@@ -173,8 +173,8 @@ for (const width of [320, 390, 768, 1024, 1440])
 		).toBe(true);
 		await page.keyboard.press("Escape");
 		if (width < 800) {
-			await page.locator(".bottom-nav").getByText("storage").click();
-			await expect(page.getByText("Largest files")).toBeVisible();
+			await page.locator(".bottom-nav").getByText("存储空间").click();
+			await expect(page.getByText("最大文件")).toBeVisible();
 		}
 	});
 
@@ -199,7 +199,7 @@ test("loads the real PDF worker and changes pages without page errors", async ({
 	try {
 		await page.goto(root);
 		await row(page, name).dblclick();
-		const canvas = page.getByLabel("PDF preview");
+		const canvas = page.getByLabel("PDF 预览");
 		const red = () =>
 			canvas.evaluate(
 				(el: HTMLCanvasElement) =>
@@ -207,9 +207,9 @@ test("loads the real PDF worker and changes pages without page errors", async ({
 			);
 		await expect(canvas).toBeVisible();
 		await expect.poll(red).toBe(17);
-		await button(page, "Next page").click();
+		await button(page, "下一页").click();
 		await expect.poll(red).toBe(187);
-		await button(page, "Previous page").click();
+		await button(page, "上一页").click();
 		await expect.poll(red).toBe(17);
 		expect(errors).toEqual([]);
 	} finally {
@@ -236,9 +236,9 @@ test("collapses an in-flight transfer without interrupting upload", async ({
 				mimeType: "text/plain",
 				buffer: Buffer.from("test"),
 			});
-		await page.getByText("Minimize", { exact: true }).click();
+		await page.getByText("收起", { exact: true }).click();
 		await expect(page.getByTestId("upload-item")).toBeHidden();
-		await page.getByText("Expand", { exact: true }).click();
+		await page.getByText("展开", { exact: true }).click();
 		await expect(page.getByTestId("upload-item")).toBeVisible();
 		release();
 		await expect(row(page, name)).toBeVisible();
@@ -260,9 +260,9 @@ test.describe("Touch", () => {
 		await row(page, file).locator(".name-cell").tap();
 		await expect(page.locator(".sheet")).toContainText("Explorer workspace");
 		await page.locator(".sheet button[aria-label=close]").tap();
-		await page.locator(".bottom-nav").getByText("recent").tap();
+		await page.locator(".bottom-nav").getByText("最近").tap();
 		await expect(row(page, file)).toBeVisible();
-		await button(page, "Menu").tap();
+		await button(page, "菜单").tap();
 		await expect(page.locator(".sidebar")).toBeVisible();
 	});
 });

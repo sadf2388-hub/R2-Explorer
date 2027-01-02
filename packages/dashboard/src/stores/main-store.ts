@@ -110,7 +110,7 @@ export const useMainStore = defineStore("main", {
 				}
 
 				if (handleError) {
-					const respText = error.response?.data ?? "Server unavailable";
+					const respText = error.response?.data ?? "服务器不可用";
 					if (respText === "Authentication error: Basic Auth required") {
 						await router.push({
 							name: "login",

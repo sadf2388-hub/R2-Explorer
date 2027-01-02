@@ -8,11 +8,11 @@ const props = defineProps<{ bucket: string; hidden: boolean }>();
 const emit = defineEmits(["open"]);
 type Entry = { key: string; size: number; uploaded: string };
 const types: Record<string, string> = {
-	Images: "png jpg jpeg avif webp svg gif",
-	Video: "mp4 mov webm mkv",
-	Documents: "pdf md txt doc docx csv xlsx",
-	Archives: "zip rar gz tar",
-	Audio: "wav mp3 flac",
+	图片: "png jpg jpeg avif webp svg gif",
+	视频: "mp4 mov webm mkv",
+	文档: "pdf md txt doc docx csv xlsx",
+	压缩包: "zip rar gz tar",
+	音频: "wav mp3 flac",
 };
 const colors = [
 	"#7467ed",
@@ -68,7 +68,7 @@ async function scan(reset = false) {
 				const ext = item.key.split(".").pop()?.toLowerCase() || "";
 				const type =
 					Object.keys(types).find((k) => types[k].split(" ").includes(ext)) ||
-					"Other";
+					"其他";
 				breakdown.value[type] = (breakdown.value[type] || 0) + item.size;
 				total.value += item.size;
 				count.value++;
@@ -88,10 +88,10 @@ async function scan(reset = false) {
 onMounted(() => scan());
 onUnmounted(() => controller?.abort());
 </script>
-<template><div class="storage"><div class="page-title"><h1>Storage</h1><Button variant="outline" :disabled="busy" @click="scan(true)"><RefreshCw/>Refresh</Button></div>
-<p class="muted">{{bucket}} · Visible files only, excluding internal data and the recycle bin.</p>
-<div class="stats"><article><HardDrive/>{{bytesToSize(total)}}<small>Storage used</small></article><article><Files/>{{count.toLocaleString()}}<small>Files</small></article></div>
-<div v-if="busy" class="skeleton"/><p v-if="error" role="alert">Scan incomplete. Refresh to try again.</p><Button v-if="cursor&&!busy" @click="scan()">Partial results · Scan next pages</Button>
-<h2>By file type</h2><div class="usage"><span v-for="g in groups" :key="g.label" :style="{width:g.percent+'%',background:g.color}"/></div>
+<template><div class="storage"><div class="page-title"><h1>存储空间</h1><Button variant="outline" :disabled="busy" @click="scan(true)"><RefreshCw/>刷新</Button></div>
+<p class="muted">{{bucket}} · 仅统计可见文件，不含内部数据和回收站。</p>
+<div class="stats"><article><HardDrive/>{{bytesToSize(total)}}<small>已用存储</small></article><article><Files/>{{count.toLocaleString()}}<small>文件</small></article></div>
+<div v-if="busy" class="skeleton"/><p v-if="error" role="alert">扫描未完成，请刷新重试。</p><Button v-if="cursor&&!busy" @click="scan()">部分结果 · 扫描下一页</Button>
+<h2>按文件类型</h2><div class="usage"><span v-for="g in groups" :key="g.label" :style="{width:g.percent+'%',background:g.color}"/></div>
 <div class="flex flex-wrap gap-5"><span v-for="g in groups" :key="g.label" class="flex items-center gap-2"><i class="dot" :style="{background:g.color}"/>{{g.label}} · {{bytesToSize(g.size)}}</span></div>
-<h2>Largest files</h2><button v-for="o in largest" :key="o.key" class="storage-item" @click="emit('open',{...mapFile(o,''),nameHash:encode(o.key)})"><span class="truncate">{{o.key}}</span><span>{{bytesToSize(o.size)}}</span></button><p v-if="!busy&&!count">No visible files</p></div></template>
+<h2>最大文件</h2><button v-for="o in largest" :key="o.key" class="storage-item" @click="emit('open',{...mapFile(o,''),nameHash:encode(o.key)})"><span class="truncate">{{o.key}}</span><span>{{bytesToSize(o.size)}}</span></button><p v-if="!busy&&!count">没有可见文件</p></div></template>

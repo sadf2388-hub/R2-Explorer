@@ -38,12 +38,12 @@ describe("FileContextMenu", () => {
 		useMainStore().apiReadonly = false;
 		await wrapper.vm.$nextTick();
 		const text = wrapper.text();
-		expect(text).toContain("Open");
-		expect(text).toContain("Download");
-		expect(text).toContain("Rename");
-		expect(text).toContain("Update Metadata");
-		expect(text).toContain("Delete");
-		expect(text).toContain("Create Share Link");
+		expect(text).toContain("打开");
+		expect(text).toContain("下载");
+		expect(text).toContain("重命名");
+		expect(text).toContain("更新元数据");
+		expect(text).toContain("删除");
+		expect(text).toContain("创建分享链接");
 	});
 
 	it("hides file-only items for a folder", async () => {
@@ -55,12 +55,12 @@ describe("FileContextMenu", () => {
 		useMainStore().apiReadonly = false;
 		await wrapper.vm.$nextTick();
 		const text = wrapper.text();
-		expect(text).toContain("Open");
-		expect(text).toContain("Delete");
-		expect(text).toContain("Download ZIP");
-		expect(text).not.toContain("Rename");
-		expect(text).not.toContain("Update Metadata");
-		expect(text).toContain("Create Share Link");
+		expect(text).toContain("打开");
+		expect(text).toContain("删除");
+		expect(text).toContain("下载 ZIP");
+		expect(text).not.toContain("重命名");
+		expect(text).not.toContain("更新元数据");
+		expect(text).toContain("创建分享链接");
 	});
 
 	it("shows Copy Public URL when bucket has publicUrl", async () => {
@@ -75,7 +75,7 @@ describe("FileContextMenu", () => {
 		] as any;
 		await wrapper.vm.$nextTick();
 
-		expect(wrapper.text()).toContain("Copy Public URL");
+		expect(wrapper.text()).toContain("复制公开链接");
 	});
 
 	it("hides Copy Public URL when no publicUrl", async () => {
@@ -88,7 +88,7 @@ describe("FileContextMenu", () => {
 		store.buckets = [{ name: "my-bucket" }] as any;
 		await wrapper.vm.$nextTick();
 
-		expect(wrapper.text()).not.toContain("Copy Public URL");
+		expect(wrapper.text()).not.toContain("复制公开链接");
 	});
 
 	it("emits openObject when Open is clicked", async () => {
@@ -97,9 +97,9 @@ describe("FileContextMenu", () => {
 			initialRoute: "/my-bucket/files",
 		});
 
-		// Find the button containing "Open" and click it
+		// Find the button containing "打开" and click it
 		const items = wrapper.findAll("button");
-		const openItem = items.find((i) => i.text().includes("Open"));
+		const openItem = items.find((i) => i.text().includes("打开"));
 		await openItem!.trigger("click");
 
 		expect(wrapper.emitted("openObject")).toBeTruthy();
@@ -114,7 +114,7 @@ describe("FileContextMenu", () => {
 		useMainStore().apiReadonly = false;
 		await wrapper.vm.$nextTick();
 		const writableItems = wrapper.findAll("button");
-		const deleteItem = writableItems.find((i) => i.text().includes("Delete"));
+		const deleteItem = writableItems.find((i) => i.text().includes("删除"));
 		await deleteItem!.trigger("click");
 
 		expect(wrapper.emitted("deleteObject")).toBeTruthy();

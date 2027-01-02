@@ -5,18 +5,18 @@
         @submit.prevent="onSubmit"
       >
         <section class="section">
-          <div class="text-h6">New File Name</div>
+          <div class="text-h6">新建文件名</div>
         </section>
 
         <section class="section pt-0">
           <UiField dense v-model="newFileName" autofocus
                    lazy-rules
-                   :rules="[ val => val && val.length > 0 || 'Please type something']" />
+                   :rules="[ val => val && val.length > 0 || '请输入内容']" />
         </section>
 
         <footer align="right" class="actions text-primary">
-          <UiAction flat label="Cancel" data-dismiss />
-          <UiAction flat label="Create" type="submit" :loading="loading" />
+          <UiAction flat label="取消" data-dismiss />
+          <UiAction flat label="创建" type="submit" :loading="loading" />
         </footer>
       </form>
     </article>

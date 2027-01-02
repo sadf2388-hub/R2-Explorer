@@ -29,7 +29,7 @@ async function clickDownloadZip(page: Page) {
 	await row.click({ button: "right" });
 	await page
 		.locator(".menu")
-		.getByText("Download ZIP", { exact: true })
+		.getByText("下载 ZIP", { exact: true })
 		.click();
 }
 
@@ -64,7 +64,7 @@ test.describe("Download ZIP", () => {
 
 		expect(download.suggestedFilename()).toBe(`${FOLDER}.zip`);
 		expectArchive(await readFile(await download.path()));
-		await expect(page.getByText(`${FOLDER}.zip downloaded`)).toBeVisible();
+		await expect(page.getByText(`${FOLDER}.zip 已下载`)).toBeVisible();
 	});
 
 	test("streams a folder to disk with the File System Access API", async ({
@@ -81,7 +81,7 @@ test.describe("Download ZIP", () => {
 			});
 		});
 		await clickDownloadZip(page);
-		await expect(page.getByText(`${FOLDER}.zip downloaded`)).toBeVisible({
+		await expect(page.getByText(`${FOLDER}.zip 已下载`)).toBeVisible({
 			timeout: 10_000,
 		});
 
@@ -123,7 +123,7 @@ test.describe("Download ZIP", () => {
 		page.on("download", () => downloads++);
 
 		await clickDownloadZip(page);
-		await expect(page.getByText(/ZIP download failed: .*404/)).toBeVisible({
+		await expect(page.getByText(/ZIP 下载失败：.*404/)).toBeVisible({
 			timeout: 10_000,
 		});
 		expect(downloads).toBe(0);

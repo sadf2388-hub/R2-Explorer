@@ -23,38 +23,52 @@ watch(open, () => {
 const choices = computed(() => {
 	const bucket = String(route.params.bucket);
 	const folder = String(route.params.folder || ROOT_FOLDER);
-	const commands = ["Files", "Favorites", "Recent", "Storage", "Info"];
+	const commands = [
+		{ key: "files", label: "文件" },
+		{ key: "favorites", label: "收藏" },
+		{ key: "recent", label: "最近" },
+		{ key: "storage", label: "存储空间" },
+		{ key: "info", label: "关于" },
+	];
 	if (route.name?.toString().startsWith("files-")) {
-		commands.push("Search files", "Toggle grid", "Manage columns");
-		if (store.isAdmin(bucket)) commands.push("Manage shares");
+		commands.push(
+			{ key: "search", label: "搜索文件" },
+			{ key: "grid", label: "切换网格视图" },
+			{ key: "columns", label: "管理列" },
+		);
+		if (store.isAdmin(bucket))
+			commands.push({ key: "shares", label: "管理分享链接" });
 		if (store.canWrite(bucket, folder === ROOT_FOLDER ? "" : decode(folder)))
-			commands.push("New file", "New folder", "Upload files");
+			commands.push(
+				{ key: "newFile", label: "新建文件" },
+				{ key: "newFolder", label: "新建文件夹" },
+				{ key: "upload", label: "上传文件" },
+			);
 	}
-	return commands.filter((label) =>
-		label.toLowerCase().includes(filter.value.toLowerCase()),
-	);
+	const query = filter.value.toLowerCase();
+	return commands.filter((cmd) => cmd.label.toLowerCase().includes(query));
 });
-function execute(label: string) {
+function execute(key: string) {
 	open.value = false;
 	const actions: Record<string, string> = {
-		"New file": "newFile",
-		"New folder": "newFolder",
-		"Upload files": "openFilesUploader",
-		"Search files": "focusSearch",
-		"Toggle grid": "toggleGrid",
-		"Manage shares": "shares",
-		"Manage columns": "columns",
-		Info: "info",
+		newFile: "newFile",
+		newFolder: "newFolder",
+		upload: "openFilesUploader",
+		search: "focusSearch",
+		grid: "toggleGrid",
+		shares: "shares",
+		columns: "columns",
+		info: "info",
 	};
-	if (actions[label]) {
-		requestAnimationFrame(() => bus?.emit(actions[label]));
+	if (actions[key]) {
+		requestAnimationFrame(() => bus?.emit(actions[key]));
 		return;
 	}
 	router.push({
 		name: "files-home",
 		params: { bucket: route.params.bucket },
-		query: label === "Files" ? {} : { view: label.toLowerCase() },
+		query: key === "files" ? {} : { view: key },
 	});
 }
 </script>
-<template><Modal v-model="open" title="Commands"><ListboxRoot class="card palette" @update:model-value="v=>execute(String(v))"><div class="flex items-center gap-2 p-3"><Search/><ListboxFilter v-model="filter" auto-focus placeholder="Find a command…" aria-label="Find a command"/></div><ListboxContent><ListboxItem v-for="label in choices" :key="label" :value="label">{{label}}<CornerDownLeft/></ListboxItem><p v-if="!choices.length" class="p-4">No matching commands</p></ListboxContent></ListboxRoot></Modal></template>
+<template><Modal v-model="open" title="命令"><ListboxRoot class="card palette" @update:model-value="v=>execute(String(v))"><div class="flex items-center gap-2 p-3"><Search/><ListboxFilter v-model="filter" auto-focus placeholder="查找命令…" aria-label="查找命令"/></div><ListboxContent><ListboxItem v-for="cmd in choices" :key="cmd.key" :value="cmd.key">{{cmd.label}}<CornerDownLeft/></ListboxItem><p v-if="!choices.length" class="p-4">没有匹配的命令</p></ListboxContent></ListboxRoot></Modal></template>

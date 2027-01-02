@@ -1,46 +1,46 @@
 <template>
   <div class="items" style="min-width: 100px">
     <button class="list-item" data-dismiss @click="openObject">
-      <span>Open</span>
+      <span>打开</span>
     </button>
     <DownloadZip v-if="prop.row.type === 'folder'" menu :rows="[prop.row]" :bucket="selectedBucket" />
     <button class="list-item" data-dismiss @click="downloadObject" v-if="prop.row.type === 'file'">
-      <span>Download</span>
+      <span>下载</span>
     </button>
     <button class="list-item" data-dismiss @click="renameObject" v-if="writable && prop.row.type === 'file'">
-      <span>Rename</span>
+      <span>重命名</span>
     </button>
     <button class="list-item" data-dismiss v-if="writable" @click="duplicateObject">
-      <span>Duplicate</span>
+      <span>复制副本</span>
     </button>
     <button class="list-item" data-dismiss @click="updateMetadataObject" v-if="writable && prop.row.type === 'file'">
-      <span>Update Metadata</span>
+      <span>更新元数据</span>
     </button>
     <hr />
     <button class="list-item" data-dismiss @click="createShareLink" v-if="writable && mainStore.isAdmin(selectedBucket) && !prop.row.key.startsWith('.r2-explorer/')">
       <span>
-        <span class="item-label">Create Share Link</span>
+        <span class="item-label">创建分享链接</span>
 
       </span>
     </button>
     <button class="list-item" data-dismiss @click="copyInternalLink">
       <span>
-        <span class="item-label">Copy Internal Link</span>
+        <span class="item-label">复制内部链接</span>
 
       </span>
     </button>
     <button class="list-item" data-dismiss @click="copyPublicUrl()" v-if="prop.row.type === 'file' && bucketPublicUrl">
       <span>
-        <span class="item-label">Copy Public URL</span>
+        <span class="item-label">复制公开链接</span>
 
       </span>
     </button>
     <template v-if="prop.row.type === 'file' && bucketPublicUrl">
-      <button class="list-item" v-for="format in ['Markdown','HTML']" :key="format" data-dismiss @click="copyPublicUrl(format)"><span>Copy as {{format}}</span></button>
+      <button class="list-item" v-for="format in ['Markdown','HTML']" :key="format" data-dismiss @click="copyPublicUrl(format)"><span>复制为{{format}}</span></button>
     </template>
     <hr />
     <button class="list-item" data-dismiss v-if="writable" @click="deleteObject">
-      <span>Delete</span>
+      <span>删除</span>
     </button>
   </div>
 </template>
@@ -129,13 +129,13 @@ export default {
 			try {
 				await navigator.clipboard.writeText(url);
 				this.q.notify({
-					message: "Link to file copied to clipboard!",
+					message: "文件链接已复制到剪贴板！",
 					timeout: 5000,
 					type: "positive",
 				});
 			} catch (err) {
 				this.q.notify({
-					message: `Failed to copy: ${err}`,
+					message: `复制失败：${err}`,
 					timeout: 5000,
 					type: "negative",
 				});
@@ -146,13 +146,13 @@ export default {
 				const url = publicLink(this.bucketPublicUrl, this.prop.row.key, format);
 				await navigator.clipboard.writeText(url);
 				this.q.notify({
-					message: "Public URL copied to clipboard!",
+					message: "公开链接已复制到剪贴板！",
 					timeout: 5000,
 					type: "positive",
 				});
 			} catch (err) {
 				this.q.notify({
-					message: `Failed to copy: ${err}`,
+					message: `复制失败：${err}`,
 					timeout: 5000,
 					type: "negative",
 				});
@@ -177,7 +177,7 @@ export default {
 				URL.revokeObjectURL(url);
 			} catch (err) {
 				this.q.notify({
-					message: `Download failed: ${err.message || err}`,
+					message: `下载失败：${err.message || err}`,
 					timeout: 5000,
 					type: "negative",
 				});

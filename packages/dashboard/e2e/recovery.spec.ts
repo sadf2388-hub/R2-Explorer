@@ -13,22 +13,22 @@ test("protects conflicting names and restores deleted files", async ({
 		await page.goto(`/${BUCKET}/files`);
 		const row = page.locator(".file-table").getByText(key);
 		await row.click({ button: "right" });
-		await page.getByText("Rename").click();
+		await page.getByText("重命名").click();
 		await page.locator(".dialog input").fill(other);
-		await page.getByRole("button", { name: "Rename" }).click();
-		await expect(page.getByText("Name conflict")).toBeVisible({
+		await page.getByRole("button", { name: "重命名" }).click();
+		await expect(page.getByText("名称冲突")).toBeVisible({
 			timeout: 3000,
 		});
-		await page.getByRole("button", { name: "OK" }).click();
+		await page.getByRole("button", { name: "确定" }).click();
 		await row.click({ button: "right" });
-		await page.getByText("Delete", { exact: true }).click();
-		await page.getByRole("button", { name: "Delete" }).click();
+		await page.getByText("删除", { exact: true }).click();
+		await page.getByRole("button", { name: "删除" }).click();
 		await expect(row).toHaveCount(0);
-		await page.getByRole("button", { name: "Recycle bin" }).click();
+		await page.getByRole("button", { name: "回收站" }).click();
 		await page
 			.locator(".list-item")
 			.filter({ hasText: key })
-			.getByRole("button", { name: "Restore" })
+			.getByRole("button", { name: "恢复" })
 			.first()
 			.click();
 		await expect(row).toBeVisible();

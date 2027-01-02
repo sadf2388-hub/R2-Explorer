@@ -1,7 +1,7 @@
-<template><section class="browser"><header class="page-title mb-5"><h1>Inbox</h1><UiAction icon="refresh" label="Refresh" :loading="loading" @click="fetchFiles"/></header>
-<div class="skeleton" v-if="loading"/><table class="file-table mailbox" v-else><thead><tr><th>Sender</th><th>Subject</th><th>Received</th></tr></thead><tbody>
+<template><section class="browser"><header class="page-title mb-5"><h1>收件箱</h1><UiAction icon="refresh" label="刷新" :loading="loading" @click="fetchFiles"/></header>
+<div class="skeleton" v-if="loading"/><table class="file-table mailbox" v-else><thead><tr><th>发件人</th><th>主题</th><th>收到时间</th></tr></thead><tbody>
 <tr v-for="row in rows" :key="row.key" tabindex="0" :class="rowClass({row})" @click="rowClick($event,row)" @keydown.enter="rowClick($event,row)"><td class="email-sender">{{row.sender}}</td><td class="email-subject">{{row.subject}} <UiIcon v-if="row.has_attachments" name="attachment"/></td><td>{{row.lastModified}}</td></tr></tbody></table>
-<p v-if="!loading&&!rows.length" class="empty">This bucket doesn't have Emails</p><button v-if="!loading&&hasMorePages" @click="more">Load more emails</button></section></template>
+<p v-if="!loading&&!rows.length" class="empty">此存储桶中没有邮件</p><button v-if="!loading&&hasMorePages" @click="more">加载更多邮件</button></section></template>
 <script>
 import { api } from "boot/axios";
 import { useMainStore } from "stores/main-store";
